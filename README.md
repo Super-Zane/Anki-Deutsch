@@ -4,7 +4,7 @@
 
 ## 下载和开发
 
-从 [Releases](https://github.com/Super-Zane/deutsch-studio/releases) 下载 `.ankiaddon`。在 Anki 桌面版选择 **工具 → 插件 → 从文件安装**，安装后重启。A2/B1 完整回忆依赖对应笔记类型的字段，可参考 [字段对照](docs/FIELDS.md) 和 [模板](templates)。
+从 [Releases](https://github.com/Super-Zane/Anki-Deutsch/releases) 下载 `.ankiaddon`。在 Anki 桌面版选择 **工具 → 插件 → 从文件安装**，安装后重启。A2/B1 完整回忆依赖对应笔记类型的字段，可参考 [字段对照](docs/FIELDS.md) 和 [模板](templates)。
 
 使用 Python 3.13 构建本地安装包。
 
