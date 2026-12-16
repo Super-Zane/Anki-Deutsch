@@ -1,0 +1,3177 @@
+<span hidden id="b1-verb-class">{{text:VerbClass}}</span>
+<script>window.__a2AnswerSide=false;</script>
+<main class="a2-shell" id="a2-shell" data-word-type="{{text:Type}}">
+  <div class="mode-chip" id="mode-chip">A2 练习</div>
+  <div class="review-nav"><button type="button" class="previous-card-btn" title="撤销最近一次评分并恢复刚刚那张卡">↩ 上一张</button><span>撤销最近一次评分并恢复刚刚那张卡</span></div>
+  <div class="native-headword-tts" id="native-headword-tts"><span>系统发音</span><button type="button" class="desktop-system-play speak-headword" data-speak="{{text:SpeakWord}}" data-speak-no-article="true" hidden>▶</button><span class="mobile-native-tts"></span></div>
+  <div class="audio-status" id="audio-status" role="status" aria-live="polite" hidden></div>
+  <div class="nominalized-adjective-notice" id="nominalized-adjective-notice" hidden>
+    名词化形容词 · 按形容词变化 · 填空只填写词尾
+  </div>
+
+  <section class="mode-panel" id="mode-recognition">
+    <div class="word-main speak-headword" data-speak="{{text:SpeakWord}}" data-speak-no-article="true" title="点击播放单词（不读冠词）">
+      <span class="word-value">{{#DisplayWordHTML}}{{DisplayWordHTML}}{{/DisplayWordHTML}}{{^DisplayWordHTML}}{{#DisplayWord}}{{DisplayWord}}{{/DisplayWord}}{{^DisplayWord}}{{Word}}{{/DisplayWord}}{{/DisplayWordHTML}}</span><span class="speak-mark">🔊</span>
+    </div>
+    <div class="recognition-help">看词回想中文含义和语法（多用法请分别填写不同中文含义），点击例句旁按钮查看中文。</div>
+    <div class="fixed-examples" id="front-examples"></div>
+    <section class="recognition-input-panel" id="recognition-input-panel">
+      <h3>语法回想</h3>
+      <div class="grammar-fill-grid" id="recognition-grammar-grid"></div>
+    </section>
+  </section>
+
+  <section class="mode-panel" id="mode-typing">
+    <div class="prompt-label">请写出对应的德语（中文 → 德语）</div>
+    <div class="prompt-cn">{{text:MeaningCN}}</div>
+    
+  </section>
+
+  <section class="mode-panel" id="mode-listening">
+    <div class="prompt-label">听音输入（德语音频 → 中文含义与语法回想）</div>
+    <button type="button" class="manual-headword-play speak-headword" data-speak="{{text:SpeakWord}}" data-speak-no-article="true">▶ 播放单词</button>
+    <div class="listen-hint">点按后播放；听到德语后填写中文含义、德语词形和语法信息，不会自动或重复播放</div>
+    
+  </section>
+
+  <section class="mode-panel" id="mode-cloze">
+    <div class="prompt-label">例句填空（德语例句 → 补全德语缺词并写中文含义）</div>
+    <div class="cloze-sentence" id="cloze-sentence"></div>
+    
+  </section>
+
+  <section class="mode-panel" id="mode-choice">
+    <div class="prompt-label">四选一</div>
+    <div class="word-main compact speak-headword" data-speak="{{text:SpeakWord}}" data-speak-no-article="true" title="点击播放单词（不读冠词）">{{#DisplayWordHTML}}{{DisplayWordHTML}}{{/DisplayWordHTML}}{{^DisplayWordHTML}}{{#DisplayWord}}{{DisplayWord}}{{/DisplayWord}}{{^DisplayWord}}{{Word}}{{/DisplayWord}}{{/DisplayWordHTML}} <span class="speak-mark">🔊</span></div>
+    <div class="choice-grid" id="choice-grid"></div>
+    <div class="inline-feedback" id="choice-feedback"></div>
+  </section>
+
+  <section class="mode-panel" id="mode-judge">
+    <div class="prompt-label">判断正误</div>
+    <div class="judge-pair"><strong class="speak-headword" data-speak="{{text:SpeakWord}}" data-speak-no-article="true" title="点击播放单词（不读冠词）">{{#DisplayWordHTML}}{{DisplayWordHTML}}{{/DisplayWordHTML}}{{^DisplayWordHTML}}{{#DisplayWord}}{{DisplayWord}}{{/DisplayWord}}{{^DisplayWord}}{{Word}}{{/DisplayWord}}{{/DisplayWordHTML}} 🔊</strong><span>＝</span><span id="judge-meaning"></span></div>
+    <div class="judge-actions">
+      <button type="button" data-judge="true">正确</button>
+      <button type="button" data-judge="false">错误</button>
+    </div>
+    <div class="inline-feedback" id="judge-feedback"></div>
+  </section>
+
+  <section class="mode-panel" id="mode-grammar">
+    <div class="prompt-label">语法分区填空</div>
+    <div class="grammar-prompt-cn" id="grammar-prompt-cn">{{text:MeaningCN}}</div>
+    <div class="grammar-prompt-de" id="grammar-prompt-de"></div>
+    <div class="grammar-prompt-audio" id="grammar-prompt-audio">
+      <button type="button" class="manual-headword-play speak-headword" data-speak="{{text:SpeakWord}}" data-speak-no-article="true">▶ 播放德语提示</button>
+      <div class="grammar-audio-hint">听到德语后填写中文含义、德语词形和语法信息</div>
+    </div>
+    <div class="grammar-prompt-help" id="grammar-prompt-help">看中文填写德语各项</div>
+    <div class="grammar-fill-grid" id="grammar-fill-grid"></div>
+    <div class="grammar-help">每一栏单独判定；多用法栏只填对应含义，不必填写 Subst.、Adj. 等词典语法标记；漏填与错填都会在背面标红并给出标准答案。</div>
+  </section>
+
+  <section class="production-grammar-panel" id="production-grammar-panel">
+    <div class="production-grammar-title">同时填写语法信息</div>
+    <div class="production-grammar-help" id="production-grammar-help">所有名词统一显示单数、复数、属格、与格、宾格和变化类型；普通规则形式可留空，特殊变化必须填写。动词填写现在时、过去式和助动词 + 第二分词。</div>
+    <div class="multiuse-example-context" id="multiuse-example-context"></div>
+    <div class="production-meaning-zone" id="production-meaning-zone"></div>
+    <div class="grammar-fill-grid" id="production-grammar-grid"></div>
+  </section>
+
+  <div class="typed-zone" id="typed-zone">{{type:TypedAnswer}}</div>
+  {{#HintImage}}<details class="hint-image"><summary>显示图片提示</summary>{{HintImage}}</details>{{/HintImage}}
+  <div class="source-examples" id="source-examples">{{Examples}}</div>
+  <div class="source-bilingual" id="source-bilingual">{{ExampleBilingual}}</div>
+  <!-- Textareas are used as data containers instead of application/json
+       script blocks. Some Anki/WebView versions expose the latter
+       inconsistently on the question side, which can make grammar.fields
+       appear empty even though the rendered HTML contains the JSON. -->
+  <textarea id="quiz-data" hidden aria-hidden="true">{{QuizData}}</textarea>
+  <textarea id="grammar-quiz-data" hidden aria-hidden="true">{{GrammarQuizData}}</textarea>
+</main>
+
+<script>
+(function(){
+  var root=document.getElementById("a2-shell");
+  function isAnkiMobile(){
+    var ua=navigator.userAgent||"";
+    return /AnkiMobile|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&Number(navigator.maxTouchPoints||0)>1);
+  }
+  var ankiMobile=isAnkiMobile();
+  var desktopBridge=typeof pycmd==="function"&&!/AnkiMobile|iPhone|iPad|iPod|Android/i.test(navigator.userAgent||"");
+  var desktopSystemPlay=root?root.querySelector(".desktop-system-play"):null;
+  var mobileNativeTTS=root?root.querySelector(".mobile-native-tts"):null;
+  if(desktopBridge){if(desktopSystemPlay){desktopSystemPlay.hidden=false;}if(mobileNativeTTS){mobileNativeTTS.style.display="none";}}
+  var rootWordType=root?(root.getAttribute("data-word-type")||""):"";
+  if(root&&/动词/.test(rootWordType)){root.classList.add("verb-card");}
+  if(root&&/形容词/.test(rootWordType)){root.classList.add("adjective-card");}
+  if(root&&/名词/.test(rootWordType)){root.classList.add("noun-card");}
+  var nominalizedNotice=document.getElementById("nominalized-adjective-notice");
+  if(nominalizedNotice&&/名词化形容词/.test(rootWordType)){nominalizedNotice.hidden=false;}
+  function embeddedJSON(id){
+    var node=document.getElementById(id);
+    if(!node){return {};}
+    var raw=(typeof node.value==="string"?node.value:node.textContent)||node.textContent||node.innerHTML||"";
+    try{return JSON.parse(raw||"{}");}catch(e){return {};}
+  }
+  var data=embeddedJSON("quiz-data");
+  var grammar=embeddedJSON("grammar-quiz-data");(function splitPatterns(key){
+ var cues={
+  Entscheidung:['决定选择某方案','决定反对某方案'],Freude:['为已经发生的事高兴','期待即将发生的事'],
+  Gespräch:['谈话的话题','交谈的对象'],Meinung:['对某人的看法','就一个问题发表意见'],
+  Streit:['争执的话题','争执的对象'],Vertrauen:['对某项能力的信任','对某人的信赖'],
+  ankommen:['抵达一座城市','到达某个站台'],arbeiten:['任职的公司','正在做的项目'],
+  berichten:['报道某一事件','讲述亲身经历'],beschweren:['向谁投诉','投诉什么问题'],
+  bestehen:['由哪些部分组成','坚持某项要求'],diskutieren:['讨论的话题','一起讨论的人'],
+  entschuldigen:['向谁道歉','为什么事道歉'],erfahren:['得知某事的消息','了解某个话题的细节'],
+  erkundigen:['询问的事项','向谁打听'],erzählen:['讲起个人经历','讲述某个话题'],
+  handeln:['内容涉及某事','经营某类商品'],kämpfen:['为目标奋斗','与某问题作斗争'],
+  leben:['居住的城市','寄住在谁家'],leiden:['患有某种疾病','受噪音等困扰'],
+  sorgen:['照顾、保证供给','担心某人'],verabreden:['和谁相约','约好一起做什么'],
+  zählen:['属于某一类','指望某人'],überweisen:['转到哪个账户','汇给哪位收款人'],
+  eintragen:['把名字填进名单','报名参加某门课程']
+ };
+ var word=String(key||'').replace(/^(?:A2:|\d{13}:)/,'');
+ var hints=cues[word],fields=grammar.fields||[];
+ if(!hints)return;
+ var items=fields.filter(function(f){return /^fixed_pattern_\d+_preposition$/.test(f.key);});
+ if(items.length!==1)return;
+ var f=items[0],answers=f.answer.split('/').map(function(v){return v.replace(/\s/g,'');});
+ if(word==='eintragen'&&answers[0]==='in+A'&&answers.length===1)answers.push('für+A');
+ if(answers.length!==hints.length)return;
+ var split=answers.map(function(a,i){
+  var prompt=hints[i];
+  if(word==='eintragen'&&window.__a2AnswerSide)prompt+=i?' · Ich trage mich für den Kurs ein.':' · Ich trage meinen Namen in die Liste ein.';
+  return Object.assign({},f,{key:'fixed_pattern_'+(i+1)+'_preposition',label:'搭配 '+(i+1)+' · 介词＋格',answer:a,accepted:[a],prompt:prompt,frontPrompt:hints[i],promptDe:'',b1Pattern:true,hint:'介词 + 格'});
+ });
+ fields.splice(fields.indexOf(f),1,...split);
+ document.getElementById('grammar-quiz-data').value=JSON.stringify(grammar);
+})(data.key);
+// Both faces build the same fields before filtering modes or restoring answers.
+// Each row is one sense: meaning, example, translation, past, perfect, object case.
+(function usageTenses(key){
+  if(!/^(?:A2:|\d{13}:)/.test(key)||!grammar||!grammar.fields)return;
+  var word=key.split(':')[1],fields=grammar.fields;
+  if(!fields.some(f=>f.key==='verb_infinitive'))return;
+  var uses={
+    abhängen:[
+      ['取决于','', '', 'hing ab','haben abgehangen',''],
+      ['取下、摘下','','','hängte ab','haben abgehängt','A'],
+      ['甩掉、抛下','','','hängte ab','haben abgehängt','A'],
+      ['闲逛、放松（口语）','Nach der Schule hängen wir oft zusammen im Park ab.','放学后我们经常一起在公园里闲逛。','hing ab','haben abgehangen','']],
+    fahren:[['行驶、乘车去','','','fuhr','sein gefahren',''],['驾驶某辆车','','','fuhr','haben gefahren','A']],
+    ausziehen:[['脱下衣物','','','zog aus','haben ausgezogen','A'],['自己脱衣服','','','zog sich aus','haben sich ausgezogen','',true],['搬出','','','zog aus','sein ausgezogen','']],
+    umziehen:[['搬家','','','zog um','sein umgezogen',''],['给别人换衣服','','','zog um','haben umgezogen','A'],['自己换衣服','','','zog sich um','haben sich umgezogen','',true]],
+    ziehen:[['拉、拽','','','zog','haben gezogen','A'],['搬家、迁移','','','zog','sein gezogen',''],['有穿堂风','','','zog','haben gezogen','']],
+    irren:[['四处游荡','','','irrte','sein geirrt',''],['弄错、判断失误','','','irrte sich','haben sich geirrt','',true]],
+    verlaufen:[['事情进展、道路延伸','','','verlief','sein verlaufen',''],['迷路','','','verlief sich','haben sich verlaufen','',true]],
+    erschrecken:[
+      ['吃惊、受惊','Das Kind erschrickt bei jedem lauten Geräusch.','孩子一听到很响的声音就受惊。','erschrak','sein erschrocken',''],
+      ['吓到某人','Der Lärm erschreckt das Kind.','噪声吓到了孩子。','erschreckte','haben erschreckt','A']],
+    bewegen:[
+      ['移动、感动','Die Geschichte bewegt mich sehr.','这个故事让我很感动。','bewegte','haben bewegt','A'],
+      ['促使某人做某事','Was bewegt dich dazu, den Beruf zu wechseln?','是什么促使你转行？','bewog','haben bewogen','A']],
+    wachsen:[
+      ['生长、增长','Im Frühling wächst das Gras schnell.','春天草长得很快。','wuchs','sein gewachsen',''],
+      ['给某物上蜡','Vor der Fahrt wachst er seine Ski.','出发前他给滑雪板打蜡。','wachste','haben gewachst','A']],
+    wiegen:[
+      ['重、有……重','Das Paket wiegt drei Kilo.','这个包裹重三公斤。','wog','haben gewogen',''],
+      ['称重','Sie wiegt das Paket.','她给包裹称重。','wog','haben gewogen','A'],
+      ['轻摇、摇晃','Der Vater wiegt das Baby in den Schlaf.','父亲轻摇宝宝哄它入睡。','wiegte','haben gewiegt','A']],
+    eilen:[
+      ['赶往某处','Wir eilen zum Bahnhof.','我们赶往火车站。','eilte','sein geeilt',''],
+      ['事情紧急','Es eilt nicht.','这件事不急。','eilte','haben geeilt','']],
+    scheiden:[
+      ['离开、离任','Sie scheidet aus dem Amt.','她离任了。','schied','sein geschieden',''],
+      ['判决离婚、解除婚姻','Das Gericht scheidet die Ehe.','法院判决离婚。','schied','haben geschieden','A']],
+    tauchen:[
+      ['潜入水中','Sie taucht bis zum Grund.','她潜到水底。','tauchte','sein getaucht',''],
+      ['把某物浸入水里','Er taucht die Hände ins Wasser.','他把双手浸入水中。','tauchte','haben getaucht','A']],
+    treten:[
+      ['迈步、走入','Er tritt ins Zimmer.','他迈步走进房间。','trat','sein getreten',''],
+      ['踢某物','Sie tritt den Ball.','她踢球。','trat','haben getreten','A']],
+    trocknen:[
+      ['变干、晾干','Die Wäsche trocknet in der Sonne.','衣服在太阳下晾干。','trocknete','sein getrocknet',''],
+      ['弄干、擦干','Ich trockne meine Haare.','我弄干头发。','trocknete','haben getrocknet','A']],
+    brechen:[
+      ['折断、断裂','Der Ast bricht im Sturm.','树枝在暴风雨中断了。','brach','sein gebrochen',''],
+      ['折断某物、打破','Er bricht sein Versprechen.','他违背诺言。','brach','haben gebrochen','A'],
+      ['呕吐','Das Kind muss brechen.','孩子想吐。','brach','haben gebrochen','']],
+    starten:[
+      ['起飞、出发','Das Flugzeug startet gleich.','飞机马上起飞。','startete','sein gestartet',''],
+      ['启动、发起','Sie startet den Motor.','她启动了发动机。','startete','haben gestartet','A']],
+    landen:[
+      ['降落、抵达','Die Maschine landet in Berlin.','飞机在柏林降落。','landete','sein gelandet',''],
+      ['使飞机着陆','Die Pilotin landet die Maschine sicher.','飞行员让飞机安全着陆。','landete','haben gelandet','A']],
+    abbiegen:[
+      ['转弯','An der Ampel biegen wir links ab.','我们在红绿灯处左转。','bog ab','sein abgebogen',''],
+      ['折弯某物','Er biegt das Ende des Drahtes ab.','他把铁丝末端折弯。','bog ab','haben abgebogen','A']],
+    eintreten:[
+      ['进入、加入','Sie tritt in den Verein ein.','她加入了协会。','trat ein','sein eingetreten',''],
+      ['踢开某物','Die Feuerwehr tritt die Tür ein.','消防员踢开门。','trat ein','haben eingetreten','A']],
+    einbrechen:[
+      ['闯入、入室盗窃','Jemand bricht in das Haus ein.','有人闯进房子。','brach ein','sein eingebrochen',''],
+      ['撞破、破开','Sie brechen die Tür ein.','他们破门而入。','brach ein','haben eingebrochen','A']],
+    stecken:[
+      ['插着、卡在','Der Schlüssel steckt im Schloss.','钥匙插在锁里。','steckte|stak','haben gesteckt',''],
+      ['插入、放进','Er steckt den Schlüssel ins Schloss.','他把钥匙插进锁里。','steckte','haben gesteckt','A']],
+    wenden:[
+      ['翻面、翻转','Sie wendet den Pfannkuchen.','她把煎饼翻面。','wendete','haben gewendet','A'],
+      ['向某人求助','Er wendet sich an die Polizei.','他向警方求助。','wandte sich|wendete sich','haben sich gewandt|haben sich gewendet','',true]],
+    stoßen:[
+      ['推、撞某人或某物','','','stieß','haben gestoßen','A'],
+      ['自己撞到某物','','','stieß sich','haben sich gestoßen','',true],
+      ['偶然遇到、发现','Bei der Suche stoßen wir auf ein Problem.','寻找时我们遇到了一个问题。','stieß','sein gestoßen','']],
+    reiten:[
+      ['骑马前往某处','Wir reiten zum See.','我们骑马去湖边。','ritt','sein geritten',''],
+      ['骑某一匹马','Sie reitet heute das junge Pferd.','她今天骑那匹小马。','ritt','haben geritten','A']],
+    'pensioniert werden/sein (D':[
+      ['办理退休、被安排退休','Er wird im Mai pensioniert.','他五月退休。','wurde pensioniert','sein pensioniert worden',''],
+      ['已退休','Er ist seit Mai pensioniert.','他从五月起就退休了。','war pensioniert','sein pensioniert gewesen','']]
+  };
+  ['Pension','Rente'].forEach(function(n){
+    var phrase='in '+n;
+    uses[phrase+' gehen/sein'+(n==='Pension'?' (D':'')]=[
+      ['退休这一动作','Sie geht im Juni '+phrase+'.','她六月退休。','ging '+phrase,'sein '+phrase+' gegangen',''],
+      ['已退休的状态','Sie ist seit Juni '+phrase+'.','她从六月起就退休了。','war '+phrase,'sein '+phrase+' gewesen','']];
+  });
+  var rows=uses[word];
+  var prompts=grammar.sensePrompts||[];
+  var present={
+    erschrecken:[['erschrickst','erschrickt'],['erschreckst','erschreckt']],
+    wachsen:[['wächst','wächst'],['wachst','wachst']]
+  };
+  if(rows){
+    var original=fields.slice();
+    fields=grammar.fields=fields.filter(f=>!(/^(past|participle_2_aux|verb_case|verb_reflexive|sense_meaning)(_|$)/.test(f.key)||
+      (present[word]&&/^present_(du|er)$/.test(f.key))));
+    grammar.senses=[];
+    grammar.sensePrompts=rows.map(function(r,i){
+      var n=i+1,label='用法 '+n,cn=r[0],prompt=label+' · '+cn,old=prompts[i]||{};
+      var example=r[1]||old.example,exampleCn=r[2]||old.exampleCn;
+      function add(k,title,forms,hint){
+        var accepted=forms.split('|');
+        if(r[6]&&/^(past|participle_2_aux)$/.test(k))
+          accepted=accepted.concat(accepted.map(x=>x.replace(' sich','')));
+        fields.push({key:k+'_use_'+n,label:label+' · '+title,answer:accepted[0],accepted:accepted,prompt:prompt,
+          hint:hint,isRegularForm:false,blankPolicy:forms==='nicht'||forms==='kein Kasus'?'optional_default':'required_usage'});
+      }
+      if(present[word]){
+        add('present_du','现在时 du',present[word][i][0],'填写 du 的变位');
+        add('present_er','现在时 er/sie/es',present[word][i][1],'填写第三人称单数');
+      }
+      add('past','过去式',r[3],'填写此用法的过去式，含可分前缀');
+      add('participle_2_aux','完成时 · 助动词 + 第二分词',r[4],'h/s + 第二分词');
+      add('verb_case','直接格支配',r[5]||'kein Kasus','无直接宾语留空');
+      if(rows.some(x=>x[6])){
+        add('verb_reflexive','是否反身',r[6]?'sich':'nicht','非反身留空');
+        if(r[6])add('verb_reflexive_case','反身代词的格','A','A / D');
+      }
+      var prev=original.find(f=>f.key==='sense_meaning_'+n);
+      var accepted=Array.from(new Set([cn].concat(cn.split(/[、；]/),!r[1]&&prev&&!(word==='abhängen'&&i===2)?prev.accepted||[]:[])));
+      if(word==='abhängen'&&i===3)accepted.push('闲逛','放松','待在一起');
+      fields.push({key:'sense_meaning_'+n,label:label+' 中文含义',answer:cn,accepted:accepted,hint:'填写对应中文含义',mode:'audio'});
+      grammar.senses.push({id:'sense_'+n,label:label,canonicalAnswer:cn,acceptedSynonyms:accepted,example:example,exampleCn:exampleCn});
+      return {label:label,cn:cn,de:old.de||word,example:example,exampleCn:exampleCn};
+    });
+  }
+  // Equivalent variants in the same sense are alternatives, not different questions.
+  if(word==='anwenden'||word==='stehen'||word==='sitzen'){
+    var part=fields.find(f=>f.key==='participle_2_aux');
+    if(part){
+      var verb=word==='stehen'?'gestanden':'gesessen';
+      part.accepted=word==='anwenden'?['haben angewandt','haben angewendet']:['haben '+verb,'sein '+verb];
+      if(word==='anwenden')fields.find(f=>f.key==='past').accepted=['wandte an','wendete an'];
+    }
+  }
+  var split=fields.filter(f=>/^(past|participle_2_aux)_use_/.test(f.key));
+  if(!split.length&&!['anwenden','stehen','sitzen'].includes(word))return;
+  split.forEach(function(f){
+    f.b1Tense=true;
+    f.blankPolicy='required_usage';
+    f.isRegularForm=false;
+    f.accepted=(f.accepted||[f.answer]).filter(x=>!/^(?:haben|sein)$/.test(x));
+    if(f.key.startsWith('participle')){
+      if(!f.label.includes('完成时'))f.label=f.label.replace('· ','· 完成时 · ');
+      f.accepted=f.accepted.concat(f.accepted.map(x=>x.replace(/^haben /,'hat ').replace(/^sein /,'ist ')));
+    }else f.hint='填写此用法的过去式，含可分前缀';
+  });
+  // Share each tense independently. Keep distinct auxiliaries and genuine
+  // variants, but don't quiz the optional reflexive pronoun twice.
+  if(split.length){
+    var owners=new Map(),aliases=new Set(),usesById={};
+    split.forEach(function(f){
+      var [kind,id]=f.key.split('_use_');
+      var use=usesById[id]||(usesById[id]={});
+      use[kind]=f.answer;
+      if(kind==='past')use.prompt=f.prompt||f.label;
+      var forms=new Set(f.accepted.map(x=>x.normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ')));
+      forms.forEach(function(x){
+        if(x.includes(' sich')&&forms.has(x.replace(/ sich\b/,'')))forms.delete(x);
+      });
+      var signature=JSON.stringify([kind,Array.from(forms).sort()]);
+      var owner=owners.get(signature);
+      if(!owner){
+        f.b1SharedUses=[id];
+        owners.set(signature,f);
+      }else{
+        owner.b1SharedUses.push(id);
+        aliases.add(f.key);
+      }
+    });
+    grammar.b1TenseUses=Object.values(usesById);
+    grammar.fields=fields.filter(f=>!aliases.has(f.key));
+    owners.forEach(function(f){
+      if(f.b1SharedUses.length>1)f.label+='（用法 '+f.b1SharedUses.join('、')+' 共用）';
+    });
+  }
+  document.getElementById('grammar-quiz-data').value=JSON.stringify(grammar);
+})(data.key);
+// Run on both faces before mode selection, scoring and AI review.
+(function(key){
+  if(!/^(?:A2:|\d{13}:)/.test(key)||!grammar||!grammar.fields)return;
+  var fields=grammar.fields,seen=new Map();
+  function normalize(v){return String(v||'').normalize('NFC').toLowerCase().replace(/\s+/g,'').split('/').sort().join('/');}
+  var reflexives=new Set(fields.filter(f=>/^verb_reflexive(?:_use_\d+)?$/.test(f.key)).map(f=>normalize(f.answer)));
+  grammar.fields=fields.filter(function(f){
+    // The pattern index is not a sense number. Both examples use in + D.
+    if(key==='B1:versinken'&&f.key==='fixed_pattern_1_preposition'&&f.answer==='in + D'){
+      f.label='常用搭配（介词 + 格）';
+      f.accepted=Array.from(new Set((f.accepted||[]).concat(['in + D','in + A'])));
+      f.answer='in + D（im Meer、in Gedanken），另可用 in + A（如 in seine Arbeit versunken）';
+    }
+    if(key==='B1:bleiben'&&f.key==='verb_case'&&f.answer==='N'){
+      f.blankPolicy='optional_default';
+      f.b1MixedPredicate=true;
+      f.accepted=(f.accepted||[]).concat(['0','kein Kasus','无']);
+    }
+    if(key==='B1:Seite'&&f.key==='sense_meaning_1'&&f.answer.includes('页')){
+      f.accepted=Array.from(new Set([f.answer].concat(f.accepted||[],['页','页面','书页','边','侧','一边','一侧','侧面','方面'])));
+    }
+    var use=/^(verb_case|verb_reflexive|verb_reflexive_case)_use_(\d+)$/.exec(f.key);
+    var pattern=/^fixed_pattern_(\d+)_(preposition|reflexive)$/.exec(f.key);
+    if(!use&&!pattern)return true;
+    var kind=use?use[1]:pattern[2],id=use?use[2]:pattern[1],answer=normalize(f.answer);
+    if(!answer)return true;
+    if(kind==='reflexive'&&reflexives.has(answer))return false;
+    var signature=kind+':'+answer,owner=seen.get(signature);
+    if(!owner){
+      seen.set(signature,f);
+      f.b1SharedUses=[id];
+      return true;
+    }
+    owner.b1SharedUses.push(id);
+    owner.accepted=Array.from(new Set([owner.answer].concat(owner.accepted||[],f.accepted||[])));
+    return false;
+  });
+  seen.forEach(function(f){
+    if(f.b1SharedUses.length<2)return;
+    var pattern=f.key.startsWith('fixed_pattern_');
+    f.label+=(pattern?'（搭配 ':'（用法 ')+f.b1SharedUses.join('、')+' 共用）';
+    if(pattern&&f.key.endsWith('_preposition')){
+      f.label='固定搭配（介词+格，共用）';
+      f.prompt=f.frontPrompt='各搭配共用同一介词和格';
+      f.promptDe='';
+    }
+  });
+  document.getElementById('grammar-quiz-data').value=JSON.stringify(grammar);
+})(data.key);
+
+  // Preserve the exact randomly selected exercise appearance for a card.
+  // A normal visit gets a fresh seed; an explicit previous-card restore
+  // reuses the seed stored for this note.
+  var appearanceKey=String(data.key||"");
+  var seedState=1;
+  (function prepareAppearanceSeed(){
+    var restoreKey="",store={};
+    try{restoreKey=sessionStorage.getItem("a2RestoreAppearanceKey")||"";store=JSON.parse(sessionStorage.getItem("a2AppearanceSeeds")||"{}");}catch(e){store={};}
+    var saved=store[appearanceKey];
+    // Desktop previous-card restores through the add-on marker. AnkiMobile's
+    // native Undo cannot set that marker, so reuse the saved seed when the
+    // same card is returned to on mobile. This preserves the exact mode.
+    var restoring=appearanceKey&&saved&&saved.seed&&(restoreKey===appearanceKey||ankiMobile);
+    var seed=restoring?parseInt(saved.seed,10):(Math.floor(Math.random()*2147483646)+1);
+    if(!seed||seed<1){seed=1;}
+    seedState=seed;
+    if(appearanceKey){
+      store[appearanceKey]={seed:seed,stamp:Date.now()};
+      var keys=Object.keys(store).sort(function(a,b){return (store[b].stamp||0)-(store[a].stamp||0);});
+      for(var i=8;i<keys.length;i++){delete store[keys[i]];}
+    }
+    try{sessionStorage.setItem("a2AppearanceSeeds",JSON.stringify(store));if(restoring){sessionStorage.removeItem("a2RestoreAppearanceKey");}}catch(e){}
+  })();
+  function appearanceRandom(){seedState=(seedState*48271)%2147483647;return (seedState-1)/2147483646;}
+  var examples=[];
+  var source=document.getElementById("source-examples");
+  if(source){
+    var nodes=source.querySelectorAll("li");
+    for(var i=0;i<nodes.length;i++){
+      var text=(nodes[i].textContent||"").trim();
+      if(text){examples.push(text);}
+    }
+  }
+  var bilingualExamples=[];
+  var bilingualSource=document.getElementById("source-bilingual");
+  if(bilingualSource){
+    var bilingualNodes=bilingualSource.querySelectorAll("li");
+    for(var bilingualIndex=0;bilingualIndex<bilingualNodes.length;bilingualIndex++){
+      var deNode=bilingualNodes[bilingualIndex].querySelector(".ex-de");
+      var cnNode=bilingualNodes[bilingualIndex].querySelector(".ex-cn");
+      var deText=(deNode?deNode.textContent:bilingualNodes[bilingualIndex].textContent||"").trim();
+      var cnText=(cnNode?cnNode.textContent:"").trim();
+      if(deText){bilingualExamples.push({de:deText,cn:cnText});}
+    }
+  }
+  if(!examples.length)examples=bilingualExamples.map(function(x){return x.de;});
+  if(!examples.length&&source)examples=source.innerText.trim().split(/\n+/).filter(Boolean);
+  function shuffle(items){
+    items=items.slice();
+    for(var i=items.length-1;i>0;i--){var j=Math.floor(appearanceRandom()*(i+1));var t=items[i];items[i]=items[j];items[j]=t;}
+    return items;
+  }
+  function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+  function coreWord(word){
+    return (word||"").replace(/^(der|die|das)\s+/i,"").replace(/\s*\([^)]*\)\s*/g," ").replace(/\s*\/\s*/g,"").trim();
+  }
+  function germanLetter(character){
+    return !!character && /[A-Za-zÄÖÜäöüß]/.test(character);
+  }
+  // Match the complete lexical token in the sentence.  This is important
+  // for inflected forms: matching the lemma "Begriff" inside
+  // "Begriffen" must hide the plural ending as well, rather than leaving the
+  // final -n visible next to the blank.
+  function wholeLexemeMatch(sentence,choice){
+    if(!choice){return null;}
+    var re=new RegExp(escReg(choice),"gi"),found;
+    while((found=re.exec(sentence))){
+      var start=found.index,end=start+found[0].length;
+      if(!germanLetter(sentence.charAt(start-1))&&!germanLetter(sentence.charAt(end))){return {index:start,text:found[0]};}
+    }
+    return null;
+  }
+  function clozeCandidates(word){
+    var core=coreWord(word);
+    var choices=[word,core];
+    var slashCore=(word||"").replace(/^(der|die|das)\s+/i,"").replace(/\s*\([^)]*\)\s*/g," ").trim();
+    if(slashCore.indexOf("/")>=0){
+      var slashParts=slashCore.split(/\s*\/\s*/).filter(function(value){return value;});
+      choices.push(slashParts.join(""));
+      choices=choices.concat(slashParts);
+    }
+    if(core.indexOf(" ")>=0){choices.push(core.split(/\s+/).pop());}
+    // Include inflected forms (strong Präteritum/Partizip II, umlaut plurals, etc.)
+    // from GrammarQuizData so sentences such as "Das Boot versank im Meer." can
+    // reliably blank "versank" and grade against the exact sentence form.
+    var skipTokens={haben:1,sein:1,nicht:1,sich:1,stark:1,schwach:1,gemischt:1,kein:1,plural:1,kasus:1,der:1,die:1,das:1,den:1,dem:1,des:1};
+    var extra=[];
+    (grammar.fields||[]).forEach(function(field){
+      var key=String(field.key||"");
+      if(!/^(?:present_|past|participle_|singular|plural|genitive|dative|accusative|verb_infinitive|word_form|usage_form)/.test(key)){return;}
+      var pool=[field.answer].concat(field.accepted||[]);
+      pool.forEach(function(val){
+        String(val||"").split(/\s*\/\s*/).forEach(function(part){
+          var cleaned=part.replace(/^(?:der|die|das|des|dem|den|haben|sein)\s+/i,"").trim();
+          cleaned.split(/\s+/).forEach(function(tok){
+            var t=tok.replace(/[().,;:!?]/g,"").trim();
+            if(t.length>=3&&!skipTokens[t.toLowerCase()]&&extra.indexOf(t)<0){extra.push(t);}
+          });
+        });
+      });
+    });
+    extra.sort(function(a,b){return b.length-a.length;});
+    return choices.concat(extra);
+  }
+  function makeCloze(sentence,word){
+    var choices=clozeCandidates(word);
+    for(var i=0;i<choices.length;i++){
+      if(!choices[i]){continue;}
+      var match=wholeLexemeMatch(sentence,choices[i]);
+      if(match){return sentence.slice(0,match.index)+"______"+sentence.slice(match.index+match.text.length);}
+    }
+    return "";
+  }
+  function appendWordTokens(container,text){
+    var tokens=(text||"").match(/[A-Za-zÄÖÜäöüß]+(?:[-'][A-Za-zÄÖÜäöüß]+)*|\d+|[^\s]/g)||[];
+    tokens.forEach(function(token,index){
+      var span=document.createElement("span");
+      if(/^[A-Za-zÄÖÜäöüß0-9]/.test(token)){span.className="speak-token";span.setAttribute("data-speak",token);}else{span.className="punct-token";}
+      span.textContent=token;container.appendChild(span);
+      if(index<tokens.length-1&&/^[A-Za-zÄÖÜäöüß0-9]/.test(token)&&/^[A-Za-zÄÖÜäöüß0-9]/.test(tokens[index+1])){container.appendChild(document.createTextNode(" "));}
+    });
+  }
+
+  var b1Local=JSON.parse((document.getElementById('b1-translations')||{}).value||'{}');
+  function addChineseTranslationToggle(container,chinese,de){
+    chinese=(b1Local.trans||{})[String(de||'').replace(/\s+/g,' ').trim()]||chinese;
+
+    chinese=(chinese||"").trim();
+    if(!container||!chinese){return;}
+    var toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.className="example-cn-toggle";
+    toggle.textContent="显示中文";
+    toggle.setAttribute("aria-expanded","false");
+    var translation=document.createElement("div");
+    translation.className="example-cn-reveal";
+    translation.textContent=chinese;
+    translation.hidden=true;
+    toggle.addEventListener("click",function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      translation.hidden=!translation.hidden;
+      toggle.textContent=translation.hidden?"显示中文":"隐藏中文";
+      toggle.setAttribute("aria-expanded",translation.hidden?"false":"true");
+    });
+    container.appendChild(toggle);
+    container.appendChild(translation);
+  }
+  function renderUseExamples(container,prompts,hideHeadword){
+    if(!container){return;}
+    container.textContent="";
+    (prompts||[]).forEach(function(item,index){
+      if(!item.example){return;}
+      var row=document.createElement("div");row.className="multiuse-example-row";
+      var label=document.createElement("strong");label.className="multiuse-example-label";label.textContent=(item.label||("用法 "+(index+1)))+"：";row.appendChild(label);
+      var shownExample=hideHeadword?(makeCloze(item.example,item.de||data.word)||item.example):item.example;
+      var sentence=document.createElement("span");sentence.className="multiuse-example-de";appendWordTokens(sentence,shownExample);row.appendChild(sentence);
+      if(!hideHeadword){var speak=document.createElement("button");speak.type="button";speak.className="speak-btn sentence-speak-btn";speak.textContent="整句 🔊";speak.setAttribute("data-speak",item.example);row.appendChild(speak);}
+      addChineseTranslationToggle(row,item.exampleCn||"",item.example);
+      container.appendChild(row);
+    });
+    container.style.display=container.childNodes.length?"block":"none";
+  }
+  function renderSentence(container,sentence,word,hideAnswer){
+    container.textContent="";
+    var choices=clozeCandidates(word);
+    var match=null;
+    for(var i=0;i<choices.length;i++){if(!choices[i]){continue;}match=wholeLexemeMatch(sentence,choices[i]);if(match){break;}}
+    if(hideAnswer&&match){state.clozeOffset=match.index;
+      appendWordTokens(container,sentence.slice(0,match.index));
+      // Display and replay the same gap.
+      var blank=document.createElement("span");blank.className="cloze-audio-blank";blank.textContent="______";container.appendChild(blank);
+      appendWordTokens(container,sentence.slice(match.index+match.text.length));
+    }else{appendWordTokens(container,sentence);}
+    if(!hideAnswer||match){
+      var spoken=hideAnswer&&match?sentence.slice(0,match.index)+" … "+sentence.slice(match.index+match.text.length):sentence;
+      if(/[A-Za-zÄÖÜäöüß]/.test(spoken)){
+        var full=document.createElement("button");full.type="button";full.className="speak-btn sentence-speak-btn";
+        full.textContent=hideAnswer?"朗读题面 🔊":"整句 🔊";
+        full.setAttribute("data-speak",spoken);
+        full.title="朗读当前题面";
+        container.appendChild(full);
+      }
+    }
+    // Return the exact inflected form removed from the example.  Cloze
+    // checking must compare against what actually appeared in the sentence,
+    // not merely against the dictionary headword.
+    return match?match.text:"";
+  }
+  var isVerbCard=!!(root&&root.getAttribute("data-word-type")==="动词");
+  var isB1Card=/^(?:A2:|\d{13}:)/.test(data.key||"");
+  var usableExamples=examples.filter(function(s){return !!makeCloze(s,data.clozeWord||data.word);});
+  var selectedCloze=usableExamples.length?usableExamples[Math.floor(appearanceRandom()*usableExamples.length)]:"";
+  var selectedClozeCN=(bilingualExamples.find(function(e){return e.de===selectedCloze;})||{}).cn||"";
+  var clozeText=selectedCloze?makeCloze(selectedCloze,data.clozeWord||data.word):"";
+  var weakScore=parseInt(data.weakScore||"0",10)||0;
+  // Weight retrieval modes toward actual production.  Grammar (noun forms,
+  // verb forms and meaning-specific auxiliary + participle prompts) is most
+  // frequent; typing and cloze remain common; recognition/listening/choice/
+  // judge are supporting modes.
+  var modes=["typing","typing","typing","listening"];
+  if(clozeText){modes.push("cloze","cloze");}
+  if(grammar.fields&&grammar.fields.length){modes.push("grammar","grammar","grammar","grammar","grammar");}
+  // Keep ordinary recognition at its built-in weight.  WeakScore may still
+  // be used as metadata, but it must not gate the mode out of the queue.
+  modes.push("typing","typing","typing");if((grammar.fields||[]).some(function(f){return !f.hideWhenLemmaVisible;}))modes.push("recognition");
+  var mode=modes[Math.floor(appearanceRandom()*modes.length)];
+  
+    var retryKey='',retrySentence=false;
+    try{
+      var historyB1=JSON.parse(localStorage.getItem('b1-errors-v1:'+data.key)||'{}');
+      var activeB1=Object.keys(historyB1).filter(function(k){return historyB1[k].streak<2;});
+      retrySentence=activeB1.includes('@sentence');
+      var weakB1=activeB1.filter(function(k){return (grammar.fields||[]).some(function(f){return f.key===k;});});
+      weakB1.sort(function(a,b){return historyB1[a].last-historyB1[b].last;});
+      retryKey=weakB1[0]||'';
+      if(retryKey)mode='grammar';
+      else if(activeB1.includes('@recall'))mode='typing';
+    }catch(e){}
+    var state={key:data.key,mode:mode,b1Turn:seedState,retryKey:retryKey,retryKeys:weakB1||[],retrySentence:retrySentence,retryRecall:!!(activeB1&&activeB1.includes('@recall'))};
+    
+  if(mode==="choice"){
+    state.options=shuffle([data.meaning].concat((data.wrongMeanings||[]).slice(0,3)));
+  }
+  if(mode==="judge"){
+    state.truth=appearanceRandom()<0.5;
+    state.judgeMeaning=state.truth?data.meaning:((data.wrongMeanings||[])[0]||data.meaning);
+  }
+  state.grammarAnswers={};
+  state.meaningAnswer="";
+  state.senseMeaningAnswers={};
+  state.exampleAnswers={};
+  state.clozeAnswer="";
+  state.clozeExpected="";
+  state.clozeSourceSentence="";
+  state.clozeLemma="";
+  // A separate Chinese-meaning answer is used whenever a production panel
+  // is shown.  The prompt direction is recorded so the answer side can
+  // judge the extra field without changing the note data.
+  state.meaningPromptShown=false;
+  window.__a2QuizState=state;
+  try{sessionStorage.setItem("a2QuizState",JSON.stringify(state));}catch(e){}
+  function saveState(){
+    window.__a2QuizState=state;
+    try{sessionStorage.setItem("a2QuizState",JSON.stringify(state));}catch(e){}
+  }
+  var labels={recognition:"语法回想",typing:"德语输入",listening:"听音输入",cloze:"例句填空",choice:"四选一",judge:"判断正误",grammar:"语法分区填空"};
+  document.getElementById("mode-chip").textContent=labels[mode]||"A2 练习";
+  var panels=root.querySelectorAll(".mode-panel");
+  for(var p=0;p<panels.length;p++){panels[p].style.display=panels[p].id==="mode-"+mode?"block":"none";}
+  var nativeHeadwordTTS=document.getElementById("native-headword-tts");
+  var candidatePerUsePrompts=(grammar.sensePrompts&&grammar.sensePrompts.length?grammar.sensePrompts:(grammar.homographPrompts&&grammar.homographPrompts.length?grammar.homographPrompts:(grammar.usagePrompts||[])));
+  // One use is the default, so a lone "用法 1" block adds no information and
+  // can expose its Chinese meaning on a German/audio question.  Per-use clues
+  // exist only when at least two uses genuinely need disambiguation.
+  var frontPerUsePrompts=candidatePerUsePrompts.length>1?candidatePerUsePrompts:[];
+  // A Chinese-only prompt must not expose the German answer through audio.
+  // For genuine multi-use entries, replace the slash-joined legacy HTML
+  // with explicit, independently labelled Chinese clues.
+  if(mode==="typing"){
+    if(nativeHeadwordTTS){nativeHeadwordTTS.style.display="flex";}
+    var typingChinesePrompt=root.querySelector("#mode-typing .prompt-cn");
+    if(typingChinesePrompt&&frontPerUsePrompts.length){renderSensePrompts(typingChinesePrompt,frontPerUsePrompts,"cn");}
+  }
+  var typed=document.getElementById("typed-zone");
+  // Grammar-capable notes already render the labelled fields below.  Hide
+  // the legacy whole-answer type box in those modes so the learner does not
+  // have to enter the same answer twice.  A small fallback remains for the
+  // handful of imported notes that have no grammar fields at all.
+  // A listening prompt is deliberately German audio → Chinese meaning.  Its
+  // dedicated meaning field below remains visible even when the note has no
+  // additional German grammar fields, so it never falls back to a German
+  // transcription task by accident.
+  var productionFields=(grammar.fields||[]).filter(function(field){return field.mode!=="audio";});
+  var hasProductionGrammarFields=productionFields.length>0;
+  // Nouns, verbs, invariant words and genuine meaning-specific usage pairs
+  // have their lexical answer inside the labelled grammar fields.  A cloze
+  // always needs its own missing-word input even when grammar fields are also
+  // displayed.
+  var hasLexicalProductionField=productionFields.some(function(field){
+    // ``word_form`` and ``usage_form_*`` are the lexical production blanks
+    // for invariant/function words and true POS-shift usages.  They count as
+    // the answer input just like noun/verb form fields, so the legacy whole-
+    // word type box must not be shown a second time.
+    return /^(word_form|usage_form(?:_|$)|gender|singular|plural|pos_gender_|present_|participle_|past|declension|variant_|genitive|dative|accusative|homograph)/.test(field.key||"");
+  });
+  var showTyped=(mode==="cloze")||(mode==="typing"&&!hasLexicalProductionField);
+  if(typed){typed.style.display=showTyped?"block":"none";}
+  if(mode==="recognition"){
+    var target=document.getElementById("front-examples");
+    var recognitionCount=Math.min(3,examples.length);
+    var hasUseExamples=frontPerUsePrompts.length&&frontPerUsePrompts.every(function(item){return !!item.example;});
+    if(hasUseExamples){
+      renderUseExamples(target,frontPerUsePrompts);
+    }else{
+      for(var e=0;e<recognitionCount;e++){
+        var div=document.createElement("div"); div.className="front-example";
+        var text=document.createElement("span");appendWordTokens(text,examples[e]);div.appendChild(text);
+        var speak=document.createElement("button");speak.type="button";speak.className="speak-btn";speak.textContent="🔊";speak.setAttribute("data-speak",examples[e]);div.appendChild(speak);
+        addChineseTranslationToggle(div,(bilingualExamples.find(function(x){return x.de===examples[e];})||{}).cn,examples[e]);
+        target.appendChild(div);
+      }
+    }
+    // Recognition is now an active recall mode: the German headword and
+    // examples stay visible, while grammar, the Chinese headword meaning,
+    // and the Chinese meaning of each displayed example are entered by the
+    // learner.  No Type hint is shown here because the grammar itself is the
+    // thing being recalled.
+    renderGrammarFields(document.getElementById("recognition-grammar-grid"),"production",true,true);
+    saveState();
+  }
+  if(mode==="cloze"){
+    var clozeSentence=document.getElementById("cloze-sentence");
+    state.clozeSourceSentence=selectedCloze;state.clozeSourceSentenceCn=selectedClozeCN;state.clozeSentenceCn="";
+    state.clozeLemma=coreWord(data.clozeWord||data.word);
+    state.clozeExpected=renderSentence(clozeSentence,selectedCloze,data.clozeWord||data.word,true);
+    saveState();
+    addChineseTranslationToggle(clozeSentence,selectedClozeCN,selectedCloze);
+    var clozeInput=typed?typed.querySelector("input"):null;
+    if(clozeInput){
+      clozeInput.addEventListener("input",function(){state.clozeAnswer=clozeInput.value;saveState();});
+    }
+    saveState();
+  }
+  if(mode==="choice"){
+    var grid=document.getElementById("choice-grid");
+    state.options.forEach(function(option,index){
+      var button=document.createElement("button"); button.type="button"; button.textContent=(index+1)+". "+option;
+      button.addEventListener("click",function(){
+        var all=grid.querySelectorAll("button");
+        for(var k=0;k<all.length;k++){all[k].disabled=true;if(all[k].textContent.slice(3)===data.meaning){all[k].classList.add("correct");}}
+        if(option!==data.meaning){button.classList.add("wrong");}
+        state.selectedMeaning=option;state.wasCorrect=option===data.meaning;saveState();
+        document.getElementById("choice-feedback").textContent=option===data.meaning?"答对了，按 ⌘/Ctrl + Enter 查看完整答案":"再想一下，按 ⌘/Ctrl + Enter 查看完整答案";
+      });
+      grid.appendChild(button);
+    });
+  }
+  if(mode==="judge"){
+    document.getElementById("judge-meaning").textContent=state.judgeMeaning;
+    var buttons=root.querySelectorAll("[data-judge]");
+    for(var b=0;b<buttons.length;b++){
+      buttons[b].addEventListener("click",function(){
+        var answer=this.getAttribute("data-judge")==="true";
+        var ok=answer===state.truth;
+        for(var q=0;q<buttons.length;q++){buttons[q].disabled=true;}
+        this.classList.add(ok?"correct":"wrong");
+        state.wasCorrect=ok;saveState();
+        document.getElementById("judge-feedback").textContent=ok?"判断正确，按 ⌘/Ctrl + Enter 查看完整答案":"判断错误，按 ⌘/Ctrl + Enter 查看完整答案";
+      });
+    }
+  }
+  function grammarQuestionContext(field,filterMode){if(field.b1Pattern)return field.frontPrompt;
+    var prompt=String(field.frontPrompt||field.prompt||"").trim();
+    var placeholder=/^语境用法\s*(\d+)$/.exec(prompt);
+    var numbered=placeholder||/^(?:语境)?用法\s*(\d+)(?:\s|[·：:]|$)/.exec(String(field.label||""))||/^(?:语境)?用法\s*(\d+)(?:\s|[·：:]|$)/.exec(prompt);
+    if(mode==="recognition"||field.mode==="audio"){return prompt;}
+    if(filterMode!=="production"){
+      if(numbered){
+        var audioItem=frontPerUsePrompts[Number(numbered[1])-1];
+        if(audioItem&&audioItem.example){return "用法 "+numbered[1]+" · 见上方对应例句";}
+        return "用法 "+numbered[1];
+      }
+      return "";
+    }
+    if(prompt&&!placeholder){return prompt;}
+    if(!numbered){return prompt;}
+    var item=frontPerUsePrompts[Number(numbered[1])-1];
+    if(!item){return prompt;}
+    var meaning=String(item.cn||"").trim();
+    // Leave answer-bearing German text and grammatical labels out of the clue.
+    if(!meaning||/[A-Za-zÄÖÜäöüß]|反身|及物|支配|第[一二三四]格|[主属与宾]格/.test(meaning)){return prompt;}
+    return "用法 "+numbered[1]+" · "+meaning;
+  }
+  function renderGrammarFields(fill,filterMode,hidePrompts,lemmaVisible){
+    if(!fill){return;}
+    fill.textContent="";
+    var fields=(grammar.fields||[]).filter(function(field){
+      if(field.mode==="audio")return mode==="recognition"||mode==="listening"||mode==="cloze"||(mode==="grammar"&&state.grammarPromptMode==="audio");if(mode==="recognition"&&lemmaVisible&&!isVerbCard&&/^(?:word_form|usage_form_\d+)$/.test(field.key))return false;
+      if(field.hideWhenLemmaVisible&&lemmaVisible){return false;}
+      if(filterMode==="audio"){return field.mode==="audio"||field.mode==="audioWord";}
+      if(filterMode==="audioRecall"){
+        // Keep the German-form transcription field, but its placeholder is
+        // made generic below so it never prints the answer itself.
+        return true;
+      }
+      if(filterMode==="all"){
+        return true;
+      }
+      return field.mode!=="audio";
+    });
+    // In a German-audio grammar prompt, put the Chinese meaning field first,
+    // then keep every German production field (article, singular/plural,
+    // declension and verb forms) in the same exercise.
+    if(fields.some(function(field){return field.mode==="audio";})){
+      fields=fields.filter(function(field){return field.mode==="audio";})
+        .concat(fields.filter(function(field){return field.mode==="audioWord";}))
+        .concat(fields.filter(function(field){return field.mode!=="audio"&&field.mode!=="audioWord";}));
+    }
+    var nounRecall=fields.some(function(f){return /^(singular(?:_|$)|declension_def_)/.test(f.key);});
+    if(mode==="cloze"&&!isVerbCard&&!nounRecall){fields=fields.filter(function(field){return field.mode==="audio"||/^fixed_pattern_[0-9]+_preposition$/.test(field.key);});}
+    var ref=fields.find(function(f){return f.key==="verb_reflexive";});
+    if(ref&&!fields.some(function(f){return /^verb_reflexive_use_/.test(f.key);})){
+      fields=fields.filter(function(f){return !(/^fixed_pattern_\d+_reflexive$/.test(f.key)&&f.answer===ref.answer);});
+    }
+    state.shownGrammarKeys=(state.shownGrammarKeys||[]).concat(fields.map(function(f){return f.key;}));
+    fields.forEach(function(field){
+      var wrap=document.createElement("label");wrap.className="grammar-fill-item";
+      var caption=document.createElement("span");caption.textContent=field.label;wrap.appendChild(caption);
+      // A German/audio stimulus must never print the answer above its input.
+      // In particular, prompts such as "die Butter" / "das Butter" reveal
+      // the noun gender before the learner has recalled it.  Audio-meaning
+      // fields therefore never render prompt/promptDe; non-audio production
+      // fields may still show a neutral German context prompt where needed.
+      var isAudioMeaningField=field.mode==="audio";
+      var frontFieldPrompt=grammarQuestionContext(field,filterMode);
+      if(/reflexive/.test(field.key||"")){
+        // Defence in depth for older notes: the front may explain the sense,
+        // but it must not print the answer words "reflexiv/transitiv/sich".
+        frontFieldPrompt=frontFieldPrompt
+          .replace(/(?:非?反身(?:动词|用法)?|及物动词|不及物动词)/g,"")
+          .replace(/\b(?:refl(?:exiv)?|trans(?:itiv)?|intrans(?:itiv)?)\.?\b/gi,"")
+          .replace(/\bsich\b/gi,"")
+          .replace(/^[\s:=,;.、，：；\-]+/,"")
+          .replace(/\s{2,}/g," ").trim();
+      }
+      var reflexiveUseField=/reflexive/.test(field.key||"");
+      var semanticConstructionField=/^(?:fixed_pattern_|construction_)/.test(field.key||"");
+      var useGermanPrompt=!reflexiveUseField&&!isAudioMeaningField&&field.promptDe&&(hidePrompts||filterMode==="audioRecall");
+      // A reflexivity blank always needs its semantic use clue, regardless of
+      // whether the stimulus is Chinese, visible German, audio or recognition.
+      // ``frontFieldPrompt`` has already had answer-bearing grammar labels
+      // removed, so showing it here distinguishes use 1/use 2 without saying
+      // which one is reflexive.
+      var revealFieldPrompt=!isAudioMeaningField&&frontFieldPrompt&&(
+        reflexiveUseField||semanticConstructionField||filterMode==="production"&&
+          (!hidePrompts||/^(?:语境)?用法\s*\d+\s*·/.test(frontFieldPrompt))
+      );
+      if(useGermanPrompt){var promptDe=document.createElement("small");promptDe.className="grammar-fill-prompt grammar-fill-prompt-de";promptDe.textContent=field.promptDe;wrap.appendChild(promptDe);}
+      else if(revealFieldPrompt){var prompt=document.createElement("small");prompt.className="grammar-fill-prompt";prompt.textContent=frontFieldPrompt;wrap.appendChild(prompt);}
+      var input=document.createElement("input");input.spellcheck=false;input.type="text";input.autocomplete="off";input.setAttribute("data-grammar-key",field.key);
+      var audioLexicalField=(filterMode==="audioRecall"||filterMode==="audio")&&/^(word_form|usage_form(?:_|$))/.test(field.key||"");
+      var pluralField=/(?:^|_)plural(?:_|$)/.test(String(field.key||""));
+      var reflexiveShortField=/reflexive/.test(field.key||"")&&!/reflexive_case/.test(field.key||"");
+      var declClassShortField=field.key==="declension_class";
+      var multiMeaningCount=fields.filter(function(f){return f.mode==="audio";}).length;
+      var singularShortField=/^singular$/.test(field.key||"");
+      var auxShortField=/^participle_2_aux/.test(field.key||"");
+      input.placeholder=reflexiveShortField?"非反身留空；反身 j / y / 1 / s":(isAudioMeaningField?(multiMeaningCount>1?"2字核心义（各用法分别填）":"2字核心义即可"):(declClassShortField?"stark留空；弱 s/w；混 g/m":(pluralField?"词尾速记(-/-e/-en/.e/.er)或全词":(singularShortField?(lemmaVisible?"冠词+复数：如 s .er / r .e":"单复数合填：如 s Buch .er"):(auxShortField?"h/s + 第二分词":(audioLexicalField?"听到的德语词形":(field.hint||"请输入")))))));
+      if(/^verb_case(?:_use_\d+)?$/.test(field.key)){
+        caption.textContent=field.label.replace("直接格支配","宾语格或表语格（不含主语）");
+        input.placeholder="A / D / G / DA 或 AD（无宾语留空，表语 N）";
+        input.title="宾语填 A / D / G / D+A，双宾语顺序不限，可写 D A、AD 或 A+D。无格宾语留空或填 0，主格表语填 N。介词支配的格填在搭配栏。";
+      }
+      var formKey=field.key.replace(/_use_\d+$/,"");
+      var hints={present_ich:"ich …",present_du:"du …",present_er:"er/sie/es …",past:"过去式 · Präteritum",participle_2_aux:"h/s + 第二分词"};
+      if(hints[formKey])input.placeholder=hints[formKey];
+      input.addEventListener("input",function(){state.grammarAnswers[field.key]=input.value;saveState();});
+      wrap.appendChild(input);fill.appendChild(wrap);
+    });
+    if(mode==="cloze"&&!isVerbCard){state.focusedCloze=true;}
+    state.lemmaVisibleOnFront=!!lemmaVisible;
+    state.grammarShown=true;
+    saveState();
+  }
+  function renderSensePrompts(container,prompts,language){
+    if(!container){return;}
+    container.textContent="";
+    var multiple=(prompts||[]).length>1;
+    (prompts||[]).forEach(function(item,index){
+      var row=document.createElement("div");row.className="grammar-sense-prompt";
+      if(multiple){var label=document.createElement("strong");label.textContent=(item.label||("用法 "+(index+1)))+"：";row.appendChild(label);}
+      if(language==="meta"){
+        var hint=document.createElement("span");
+        hint.textContent=item.example?"根据例句判断该用法":"根据听到的德语判断该用法";
+        row.appendChild(hint);
+        // Give every use its own German context sentence, but never derive or
+        // display gender, article, plural status or another answer-bearing
+        // grammar hint.  Chinese remains behind an explicit toggle.
+        if(item.example){
+          var example=document.createElement("div");example.className="multiuse-example-inline";
+          var sentence=document.createElement("span");sentence.className="multiuse-example-de";appendWordTokens(sentence,item.example);example.appendChild(sentence);
+          var speak=document.createElement("button");speak.type="button";speak.className="speak-btn sentence-speak-btn";speak.textContent="整句 🔊";speak.setAttribute("data-speak",item.example);example.appendChild(speak);
+          addChineseTranslationToggle(example,item.exampleCn||"",item.example);
+          row.appendChild(example);
+        }
+      }
+      else if(language==="de"){
+        var shownGerman=root&&root.classList.contains("noun-card")?stripGermanArticles(item.de||""):(item.de||"");
+        appendWordTokens(row,shownGerman);
+      }
+      else{var meaning=document.createElement("span");meaning.textContent=item.cn||"";row.appendChild(meaning);}
+      container.appendChild(row);
+    });
+    if(language==="cn"&&multiple&&(prompts||[]).some(function(x){return !!x.example;})){
+      var det=document.createElement("details");det.className="b1-use-ex-hint";det.open=true;
+      var sum=document.createElement("summary");sum.textContent="各用法德语例句语境（已挖空防泄题）";det.appendChild(sum);
+      (prompts||[]).forEach(function(item,idx){
+        if(!item.example){return;}
+        var r=document.createElement("div");r.className="b1-use-ex-row";
+        var lb=document.createElement("strong");lb.textContent=(item.label||("用法 "+(idx+1)))+"：";r.appendChild(lb);
+        var ex=document.createElement("span");ex.className="multiuse-example-de";appendWordTokens(ex,item.example);r.appendChild(ex);
+        if(item.exampleCn&&typeof addChineseTranslationToggle==="function"){addChineseTranslationToggle(r,item.exampleCn,item.example);}
+        det.appendChild(r);
+      });
+      container.appendChild(det);
+    }
+  }
+  var productionPanel=document.getElementById("production-grammar-panel");
+  if(productionPanel){productionPanel.style.display="none";}
+  var multiuseExampleContext=document.getElementById("multiuse-example-context");
+  if(multiuseExampleContext){multiuseExampleContext.style.display="none";multiuseExampleContext.textContent="";}
+  var productionMeaningZone=document.getElementById("production-meaning-zone");
+  if(productionMeaningZone){productionMeaningZone.textContent="";}
+  // All production modes (ordinary typing, listening and sentence cloze)
+  // ask for the relevant grammar fields.  A German/audio stimulus also asks
+  // for the Chinese meaning, but it must not drop the noun/verb production
+  // fields: the learner still recalls article + singular, article + plural
+  // and only genuinely applicable special declension, or the verb forms.
+  if((mode==="typing"&&hasProductionGrammarFields)||mode==="listening"||mode==="cloze"){
+    if(productionPanel){productionPanel.style.display="block";}
+    var productionHelp=document.getElementById("production-grammar-help");
+    var germanStimulus=mode==="listening"||mode==="cloze";
+    if(germanStimulus&&frontPerUsePrompts.length){renderUseExamples(multiuseExampleContext,frontPerUsePrompts,mode==="cloze");}
+    // Chinese prompts need the German-production fields.  German/audio and
+    // cloze prompts need those same fields *plus* the Chinese-meaning field.
+    // ``all`` puts the meaning first and then preserves every conditional
+    // grammar blank carried by GrammarQuizData.
+    renderGrammarFields(document.getElementById("production-grammar-grid"),germanStimulus?"audioRecall":"production");
+    if(mode==="cloze"&&typed){
+      // Keep the sentence answer, but place it inside the labelled grid.
+      // The old full-width box below the panel looked like a duplicate and
+      // gave no indication what should be entered.
+      var clozeWrap=document.createElement("label");clozeWrap.className="grammar-fill-item cloze-fill-item";
+      var clozeCaption=document.createElement("span");clozeCaption.textContent="例句缺词";clozeWrap.appendChild(clozeCaption);
+      var clozeHelp=document.createElement("small");clozeHelp.className="grammar-fill-prompt";clozeHelp.textContent="填写句中被挖空的完整德语词形";clozeWrap.appendChild(clozeHelp);
+      clozeWrap.appendChild(typed);document.getElementById("production-grammar-grid").appendChild(clozeWrap);
+    }
+    if(productionHelp){
+      productionHelp.textContent=mode==="cloze"?(isVerbCard?"动词例句填空：补全缺词、写出中文含义，练习变位、反身（非反身可留空，反身填 j）与搭配。":"例句填空：补全句中缺词、写出中文含义（多用法请分别填写）。"):germanStimulus
+        ? "题面是德语/音频：填写中文词义；所有名词统一显示同一组格变化输入，普通规则形式可留空，特殊变化必须填写。"
+        : "题面是中文：填写德语词形；有复数时须填写，无复数可加 x、k 或留空；普通格变化可留空，特殊变化必须填写。";
+    }
+  }
+  if(mode==="grammar"){
+    // Alternate between a Chinese→German production prompt and a German
+    // audio→Chinese meaning prompt.  Neither view exposes the answer word
+    // itself.  Legacy notes without the dedicated audio field stay in the
+    // Chinese→German branch.
+    var hasAudioGrammarField=(grammar.fields||[]).some(function(field){return field.mode==="audio";});
+    state.grammarPromptMode=retryKey?((grammar.fields||[]).some(function(f){return f.key===retryKey&&(f.mode==="audio"||f.mode==="audioWord");})?"audio":"cn"):(appearanceRandom()<0.3&&hasAudioGrammarField?"audio":"cn");saveState();
+    var cnPrompt=document.getElementById("grammar-prompt-cn"),dePrompt=document.getElementById("grammar-prompt-de"),audioPrompt=document.getElementById("grammar-prompt-audio"),promptHelp=document.getElementById("grammar-prompt-help");
+    var perUsePrompts=frontPerUsePrompts;
+    if(state.grammarPromptMode==="audio"){
+      if(nativeHeadwordTTS){nativeHeadwordTTS.style.display="flex";}
+      cnPrompt.style.display="none"; audioPrompt.style.display="block";
+      if(dePrompt){dePrompt.style.display=perUsePrompts.length?"block":"none";renderSensePrompts(dePrompt,perUsePrompts,"meta");}
+      var dupAudioHint=audioPrompt?audioPrompt.querySelector(".grammar-audio-hint"):null;
+      if(dupAudioHint){dupAudioHint.style.display="none";}
+      promptHelp.textContent="听音后填写中文含义、德语词形和语法信息（多用法请分别填写不同中文含义）。";
+    }else{
+      if(nativeHeadwordTTS){nativeHeadwordTTS.style.display="flex";}
+      cnPrompt.style.display="block"; audioPrompt.style.display="none";
+      if(dePrompt){dePrompt.style.display="none";dePrompt.textContent="";}
+      if(perUsePrompts.length){renderSensePrompts(cnPrompt,perUsePrompts,"cn");}
+      promptHelp.textContent=perUsePrompts.length?"题面是中文：按每个用法填写对应德语形式和必要语法信息":"题面是中文：填写德语词形和必要语法信息";
+    }
+    // For a genuine multi-use word, keep the two recall directions separate:
+    // Chinese clue -> German forms/grammar; German or audio clue -> Chinese
+    // meanings. Never expose both sides of the same answer at once.
+    var grammarFilter=state.grammarPromptMode==="audio"?"audioRecall":"production";
+    renderGrammarFields(document.getElementById("grammar-fill-grid"),grammarFilter,perUsePrompts.length>0);
+  }
+  function sanitizeSpeechText(text){if(String(text||"").trim()==="Verb"){return "Verb";}
+    var labels="名词|动词|形容词|副词|介词|代词|连词|冠词|数词|助动词|感叹词|Subst\\.?|Verb\\.?|Adj\\.?|Adv\\.?|Präp\\.?|Pron(?:omen)?\\.?";
+    var pattern=new RegExp("(^|[|｜·•,，;；])\\s*(?:"+labels+")(?=\\s|$|[:：|｜/·•,，;；\\-–—])\\s*[:：|｜/·•,，;；\\-–—]?\\s*","gi");
+    return (text||"").replace(pattern,"$1").replace(/\s{2,}/g," ").trim();
+}
+  function stripGermanArticles(text){
+    // German hint audio is intentionally article-free so the learner must
+    // recall the gender.  Remove leading articles on every slash-separated
+    // headword (e.g. ``die Sahne / die Schlagsahne`` -> ``Sahne / Schlagsahne``)
+    // while leaving lexical words such as ``derart`` untouched.
+    return (text||"")
+      .replace(/(^|[\/,;])\s*(?:(?:der|die|das)\s*\/\s*)*(?:der|die|das)\s+/gi,"$1")
+      .replace(/\s*\/\s*/g," / ")
+      .replace(/\s{2,}/g," ").trim();
+  }
+  function speakText(text){
+    text=sanitizeSpeechText(text);if(root){root.setAttribute("data-last-audio",text);}if(!text){showAudioFailure("empty_text",text);return;}
+    // Desktop routes every headword, token and sentence through the installed
+    // Apple neural/premium German voice.  AnkiMobile keeps its native TTS
+    // route, which can use the downloaded iOS high-quality German voice.
+    setAudioStatus("正在播放…",false);
+    if(desktopBridge){try{pycmd("a2-speak:"+encodeURIComponent(text));return;}catch(error){showAudioFailure("desktop_bridge",text,error);return;}}
+    // Sentence/token buttons are generated dynamically, so fall back to the
+    // iOS WebView speech engine when no fixed Anki TTS field exists.
+    if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=="undefined"){
+      // Do not fall through to the system default while WebView voices load:
+      // that default can be English. Only speak after an explicit German voice
+      // is available.
+      var speakGerman=function(){
+        var voices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
+        var german=voices.filter(function(voice){return /^de(?:-|_)/i.test(voice.lang||"");});
+        if(!german.length){showAudioFailure("no_german_voice",text);return;}
+        window.speechSynthesis.cancel();var utterance=new SpeechSynthesisUtterance(text);utterance.lang="de-DE";
+        var preferred=german.find(function(voice){return /premium|enhanced|neural|hochwert/i.test((voice.name||"")+" "+(voice.voiceURI||""));})||german[0];
+        utterance.voice=preferred;utterance.onend=function(){setAudioStatus("",false);};
+        utterance.onerror=function(event){showAudioFailure("speech_synthesis_"+(event.error||"unknown"),text,event.error);};
+        window.speechSynthesis.speak(utterance);
+      };
+      var initialVoices=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];
+      if(initialVoices.some(function(voice){return /^de(?:-|_)/i.test(voice.lang||"");})){speakGerman();return;}
+      var retried=false;var retryVoices=function(){if(retried){return;}retried=true;if(window.speechSynthesis.removeEventListener){window.speechSynthesis.removeEventListener("voiceschanged",retryVoices);}speakGerman();};
+      if(window.speechSynthesis.addEventListener){window.speechSynthesis.addEventListener("voiceschanged",retryVoices,{once:true});setTimeout(retryVoices,1200);}else{showAudioFailure("no_german_voice",text);}return;
+    }
+    showAudioFailure("unsupported",text);
+  }
+  function setAudioStatus(message,isError){var node=document.getElementById("audio-status");if(!node){return;}node.hidden=!message;node.textContent=message||"";node.classList.toggle("audio-error",!!isError);}
+  function showAudioFailure(kind,text,error){setAudioStatus("音频加载失败，点击重试",true);var payload={lemma:(data&&data.word)||text,noteKey:(data&&data.key)||"",source:desktopBridge?"desktop-bridge":"web-speech",errorType:kind};if(window.console&&console.warn){console.warn("A2_AUDIO_ERROR",payload,error||"");}}
+  window.__a2AudioFailed=function(kind){showAudioFailure(kind||"desktop_tts",root?root.getAttribute("data-last-audio")||"":"");};
+  window.__a2AudioFinished=function(){setAudioStatus("",false);};
+  function makeWordByWord(element){
+    var sentence=(element.textContent||"").trim();if(!sentence){return;}
+    element.textContent="";var tokens=sentence.match(/[A-Za-zÄÖÜäöüß]+(?:[-'][A-Za-zÄÖÜäöüß]+)*|\d+|[^\s]/g)||[];
+    tokens.forEach(function(token,index){var span=document.createElement("span");if(/^[A-Za-zÄÖÜäöüß0-9]/.test(token)){span.className="speak-token";span.setAttribute("data-speak",token);}else{span.className="punct-token";}span.textContent=token;element.appendChild(span);if(index<tokens.length-1&&/^[A-Za-zÄÖÜäöüß0-9]/.test(token)&&/^[A-Za-zÄÖÜäöüß0-9]/.test(tokens[index+1])){element.appendChild(document.createTextNode(" "));}});
+    var full=document.createElement("button");full.type="button";full.className="speak-btn sentence-speak-btn";full.textContent="整句 🔊";full.setAttribute("data-speak",sentence);element.appendChild(full);
+  }
+  var exampleLines=root.querySelectorAll(".ex-de");for(var lineIndex=0;lineIndex<exampleLines.length;lineIndex++){makeWordByWord(exampleLines[lineIndex]);}
+  var detailLines=root.querySelectorAll(".item-de");for(var detailIndex=0;detailIndex<detailLines.length;detailIndex++){makeWordByWord(detailLines[detailIndex]);}
+  // Grammar tables and dictionary sense lines contain German too.  Make
+  // those tokens individually playable, not just the example sentences.
+  var grammarLines=root.querySelectorAll(".speak-field,.sense-de,.sense-grammar");
+  for(var grammarIndex=0;grammarIndex<grammarLines.length;grammarIndex++){makeWordByWord(grammarLines[grammarIndex]);}
+  root.addEventListener("click",function(event){
+    var audioRetry=event.target.closest(".audio-error");if(audioRetry){event.preventDefault();event.stopPropagation();speakText(root.getAttribute("data-last-audio")||"");return;}
+    var previous=event.target.closest(".previous-card-btn");
+    if(previous){event.preventDefault();event.stopPropagation();if(previous.disabled||previous.getAttribute("data-busy")==="true"){return;}previous.disabled=true;previous.setAttribute("data-busy","true");previous.textContent="处理中…";if(ankiMobile&&typeof pycmd==="function"){pycmd("undo");return;}if(desktopBridge){pycmd("a2-previous-card");return;}previous.disabled=false;previous.removeAttribute("data-busy");previous.textContent="↩ 上一张";alert("当前平台不能从卡片模板执行撤销，请使用 Anki 的撤销操作。");return;}
+    var button=event.target.closest(".speak-btn");
+    if(button){event.preventDefault();event.stopPropagation();var buttonText=button.getAttribute("data-speak")||"";if(button.getAttribute("data-speak-no-article")==="true"){buttonText=stripGermanArticles(buttonText);}speakText(buttonText);return;}
+    var speakable=event.target.closest("[data-speak]");
+    if(speakable){event.preventDefault();event.stopPropagation();var omitArticle=speakable.getAttribute("data-speak-no-article")==="true";var speakableText=speakable.getAttribute("data-speak")||"";if(omitArticle){speakableText=stripGermanArticles(speakableText);}speakText(speakableText);}
+  });
+  if(ankiMobile){var mobilePrevious=root.querySelector(".previous-card-btn");if(mobilePrevious){mobilePrevious.textContent="↩ 上一张";mobilePrevious.title="撤销最近一次评分并恢复刚刚那张卡；没有可撤销评分时会提示 UndoEmpty";}}
+  // Custom answer boxes live inside Anki's reviewer webview.  Without
+  // stopping propagation, letters such as D/A/B/E/M and Space can reach
+  // Anki's reviewer-level shortcuts while the learner is composing text.
+  // Keep the keystroke available to the input itself, but never let it
+  // escape the card while an editable control has focus.
+  ["keydown","keypress","keyup"].forEach(function(eventName){
+    root.addEventListener(eventName,function(event){
+      var target=event.target;
+      if(target&&(target.matches("input, textarea, select")||target.isContentEditable)){
+        event.stopPropagation();
+      }
+    },true);
+  });
+  // Preserve the exact selected mode and the learner's visible draft so the
+  // answer side can show the same front again on AnkiMobile without changing
+  // the scheduler or choosing a new random exercise.
+  // Apply to native Anki inputs as well as the generated grammar inputs.
+  root.querySelectorAll('input,textarea').forEach(function(input){
+    input.setAttribute('spellcheck','false');
+    input.setAttribute('autocomplete','off');
+    input.setAttribute('autocorrect','off');
+    input.setAttribute('autocapitalize','off');
+  });
+  function saveFrontSnapshot(){
+    if(!appearanceKey||!root){return;}
+    var inputs=root.querySelectorAll("input,textarea,select");
+    for(var snapshotIndex=0;snapshotIndex<inputs.length;snapshotIndex++){
+      var snapshotInput=inputs[snapshotIndex];
+      if(snapshotInput.tagName==="SELECT"){continue;}
+      snapshotInput.setAttribute("value",snapshotInput.value||"");
+    }
+    try{sessionStorage.setItem("a2FrontSnapshot:"+appearanceKey,root.outerHTML);}catch(e){}
+  }
+  root.addEventListener("input",saveFrontSnapshot,true);
+  root.addEventListener("change",saveFrontSnapshot,true);
+  saveFrontSnapshot();
+})();
+</script>
+<!-- B1_LEARNING_20261212 -->
+<script>
+(function(){
+  var root=document.getElementById('a2-shell'),state=window.__a2QuizState;
+  if(!root||!state||!/^(?:A2:|\d{13}:)/.test(state.key||''))return;
+  var data={};try{data=JSON.parse(document.getElementById('quiz-data').value);}catch(e){return;}
+  var clue={'mehrere':'数个、多个（一个词，随格变化）','ein paar':'几个、少量（两个词，形式不变）','(ein) paar':'几个、少量（两个词，形式不变）','schließlich':'最终、毕竟（可用来说明理由）','endlich':'终于（等了很久，带期待或如释重负的语气）'}[data.word];
+  if(typeof clue==='string')root.querySelectorAll('#mode-typing .prompt-cn,#grammar-prompt-cn').forEach(function(el){
+    if(!el.children.length||el.id!=='grammar-prompt-cn')el.textContent=clue;
+  });
+  var grammar={};try{grammar=JSON.parse((document.getElementById('grammar-quiz-data')||{}).value||'{}');}catch(e){}
+  var isVerb=root.getAttribute('data-word-type')==='动词'||data.type==='动词';
+  var isNoun=root.getAttribute('data-word-type')==='名词'||root.classList.contains('noun-card');
+  // Only lexical adjective inputs, never an inflected gap in a sentence.
+function adjectiveDegrees(word){
+  var w=String(word||'').trim().toLowerCase();
+  if(w==='nah(e)'||w==='nahe')w='nah';
+  var special={
+    gut:['besser','best'],hoch:['höher','höchst'],nah:['näher','nächst'],
+    teuer:['teurer','teuerst'],sauer:['saurer','sauerst'],dunkel:['dunkler','dunkelst'],
+    edel:['edler','edelst'],flexibel:['flexibler','flexibelst'],nobel:['nobler','nobelst']
+  }[w];
+  var optional='bang blass fromm gesund glatt karg nass rot schmal krumm'.split(' ').includes(w);
+  var umlaut=optional||'alt arg arm dumm grob groß hart jung kalt klug krank kurz lang scharf schwach schwarz stark warm'.split(' ').includes(w);
+  if(!umlaut&&!Array.isArray(special))return;
+  var base=w.replace(/[aou]/,function(c){return {a:'ä',o:'ö',u:'ü'}[c];});
+  var ending=w==='groß'?'t':/[tdszß]$/.test(w)?'est':'st';
+  var forms=umlaut?[base+'er',base+ending]:special;
+  var variants=[forms];
+  if(optional)variants.push([w+'er',w+ending]);
+  function display(pair){return pair[0]+' · am '+pair[1]+'en';}
+  return {answer:w+' · '+variants.map(display).join(' / '),matches:function(value){
+    var s=String(value||'').normalize('NFC').toLowerCase().trim().replace(/[。．]/g,'.').replace(/[,，/;；·\s]+/g,' ');
+    if(umlaut&&s===w+'.')return true;
+    if(w==='nah')s=s.replace(/^nah(?:e|\(e\))? /,'nah ');
+    if(!s.startsWith(w+' '))return false;
+    var rest=s.slice(w.length+1);
+    if(umlaut&&(rest==='.'||rest==='.er .'+ending||rest==='.er .'+ending+'en'))return true;
+    return variants.some(function(pair){
+      return [pair[0]+' am '+pair[1]+'en',pair[0]+' '+pair[1]+'en',pair[0]+' '+pair[1]+'e',pair[0]+' '+pair[1]].includes(rest);
+    });
+  }};
+}
+
+  var isAdj=/形容词/.test(root.getAttribute('data-word-type')||data.type||'')||root.classList.contains('adjective-card');
+
+  function save(){
+    window.__a2QuizState=state;
+    try{sessionStorage.setItem('a2QuizState',JSON.stringify(state));}catch(e){}
+  }
+
+  // ==================== 1. MULTI-DIMENSIONAL TELEMETRY ====================
+  var telemetry=state.b1Telemetry||{
+    frontStartTs:Date.now(),
+    firstInputTs:0,
+    lastInputTs:0,
+    usedHint:false,
+    audioPlays:0
+  };
+  if(!telemetry.frontStartTs)telemetry.frontStartTs=Date.now();
+  state.b1Telemetry=telemetry;
+
+  // Keep optional timing separate from UI and navigation.
+  var defaultForms=new Set((grammar.fields||[]).filter(function(field){
+    return (function(f){
+
+  var k=f.key.replace(/_use_\d+$/,'');
+  if(!/^(present_(ich|du|er)|past|participle_2_aux)$/.test(k))return false;
+  if(f.b1Tense){
+    // Rebuilt sense fields have no source blankPolicy. Check the specific
+    // form, not the verb as a whole (hing ab vs. hängte ab).
+    var lemmaField=grammar.fields.find(x=>x.key==='verb_infinitive');
+    if(!lemmaField)return false;
+    var infinitive=lemmaField.answer.replace(/^sich\s+/,'').replace(/[/|·]/g,'');
+    var baseStem=infinitive.replace(/en$|n$/,'');
+    var formText=f.answer.replace(/\bsich\s*\b/g,'').trim();
+    if(k==='past'){
+      var pieces=formText.split(/\s+/);
+      var root=pieces.shift().replace(/e?te$/,'');
+      return /te$/.test(formText.split(' ')[0])&&pieces.join('')+root===baseStem;
+    }
+    var participle=formText.replace(/^(haben|sein) /,'');
+    if(!/t$/.test(participle))return false;
+    var weakStem=participle.replace(/e?t$/,'');
+    return weakStem===baseStem||weakStem.replace('ge','')===baseStem;
+  }
+  if(f.blankPolicy!=="required_usage"&&/^规则动词/.test(document.getElementById('b1-verb-class').textContent.trim()))return true;
+  if(!k.startsWith('present_'))return false;
+  var inf=(grammar.fields||[]).find(function(x){return x.key==='verb_infinitive';});
+  if(!inf)return false;
+  var lemma=inf.answer.trim().replace(/^sich\s+/,'').replace(/[/|·]/g,'');
+  var parts=f.answer.trim().split(/\s+/),form=parts.shift();
+  var prefix=parts.filter(function(x){return !/^(mich|mir|dich|dir|sich)$/.test(x);}).join('');
+  if(prefix&&!lemma.startsWith(prefix))return false;
+  var base=lemma.slice(prefix.length);
+  if(!/^[a-zäöüß]+n$/.test(base))return false;
+  var stem=base.replace(/en$|n$/,'');
+  if(k==='present_ich')return form===stem+'e'||(/el$/.test(stem)&&form===stem.slice(0,-2)+'le');
+  var e=/(?:[dt]|[^aeiouäöüylrh][mn]|ch[mn])$/.test(stem);
+  var ending=k==='present_er'?'t':/[sßxz]$/.test(stem)?'t':'st';
+  return form===stem+(e?'e':'')+ending;
+})(field);
+  }).map(f=>f.key));
+  function timingZone(ev){
+    var target=ev.target;
+    if(!target.closest)return;
+    var extra=target.closest('.b1-practice,.recognition-example-item,.cloze-sentence-cn-item');
+    var field=target.closest('[data-grammar-key]')||target.closest('.grammar-fill-item')?.querySelector('[data-grammar-key]');
+    if(field&&(field.dataset.b1Optional||defaultForms.has(field.dataset.grammarKey)))extra=true;
+    if(field&&(grammar.fields||[]).some(function(f){return f.key===field.dataset.grammarKey&&/^optional_/.test(f.blankPolicy||'');}))extra=true;
+    if(extra&&!telemetry.pauseAt){telemetry.pauseAt=Date.now();save();}
+    if(!extra&&telemetry.pauseAt&&target.closest('input,textarea,.grammar-fill-item')){
+      telemetry.paused=(telemetry.paused||0)+Date.now()-telemetry.pauseAt;
+      telemetry.pauseAt=0;save();
+    }
+  }
+  ['focusin','pointerdown','input'].forEach(function(name){root.addEventListener(name,timingZone,true);});
+  root.addEventListener('input',function(ev){
+    if(telemetry.pauseAt)return;
+    var tag=(ev.target&&ev.target.tagName||'').toUpperCase();
+    if(tag==='INPUT'||tag==='TEXTAREA'){
+      var now=Date.now()-(telemetry.paused||0);
+      if(!telemetry.firstInputTs)telemetry.firstInputTs=now;
+      telemetry.lastInputTs=now;
+      save();
+    }
+  },true);
+
+  root.addEventListener('click',function(ev){
+    var target=ev.target;
+    if(!target||!target.closest)return;
+    if(target.closest('.cloze-cn-toggle')){
+      telemetry.usedHint=true;
+      save();
+    }
+    if(target.closest('[data-speak],.speak-headword,.desktop-system-play,.sentence-speak-btn,.audio-play-btn')){
+      telemetry.audioPlays=(telemetry.audioPlays||0)+1;
+      save();
+    }
+  },true);
+
+  // ==================== 2. STRICT FRONT ANTI-LEAK MASKING ====================
+  // Never expose tested conjugation forms (e.g. "versank"), reflexive pronouns ("sich"),
+  // tested prepositions, plural forms, or noun gender articles inside visible front examples.
+  if(isNoun){
+    root.querySelectorAll('#mode-typing .prompt-cn,#grammar-prompt-cn,#judge-meaning,.choice-grid button').forEach(function(el){
+      if(!el.children.length)el.textContent=el.textContent.replace(/\b(?:der|die|das)\s+[A-ZÄÖÜ][\wäöüßÄÖÜ-]*\s*[:：]\s*/g,'');
+    });
+  }
+  function markStudyWords(root,selector,studyInk){
+  const lower=s=>s.toLocaleLowerCase('de-DE');
+  const lemma=lower((root.querySelector('.word-value')?.textContent||'').trim()
+    .replace(/^(?:der|die|das|sich)\s+/i,'').replace(/\([^)]*\)/g,'').trim());
+  const forms=new Set(),split=new Set();
+  const verb=root.dataset.wordType==='动词';
+  const prefix=verb&&lemma.includes('/')?lemma.split('/')[0]:'';
+  function add(s){
+    if(!s)return;
+    forms.add(s);
+    if(prefix&&s.startsWith(prefix)&&s.length>prefix.length)split.add(s.slice(prefix.length));
+  }
+  const base=lemma.replace(/\//g,'');
+  const phrase=base.split(/\s+/);
+  add(base);
+  if(root.dataset.wordType==='形容词'){
+    for(const end of ['e','em','en','er','es'])add(base+end);
+  }
+  let grammar={};
+  try{grammar=JSON.parse(root.querySelector('#grammar-quiz-data')?.value||'{}');}catch(e){}
+  for(const f of grammar.fields||[]){
+    if(!/^(?:present_|past|participle_|singular|plural|genitive|dative|accusative|verb_infinitive|word_form|usage_form)/.test(f.key))continue;
+    for(const part of lower([f.answer,...(f.accepted||[])].join('/')).split(/\s*\/\s*/)){
+      if(/kein plural|kein artikel/.test(part))continue;
+      if(phrase.length>1&&f.key==='word_form'&&part.includes(' '))continue;
+      let form=part.replace(/^(?:der|die|das|den|dem|des|sein|haben|sich)\s+/,'').split(/\s+/)[0];
+      if(!/^[a-zäöüß-]+$/.test(form))continue;
+      if(prefix&&!form.startsWith(prefix))form=prefix+form;
+      add(form);
+      if(f.key==='present_ich'&&form.endsWith('e'))add(form.slice(0,-1));
+      if(/^past(?:_|$)/.test(f.key))add(form+(form.endsWith('e')?'n':'en'));
+    }
+  }
+  if(prefix)forms.add(lemma.replace('/','zu'));
+  for(const el of root.querySelectorAll(selector)){
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const words=[];
+    for(let node;node=walker.nextNode();){
+      if(node.parentElement.closest('button,mark,summary'))continue;
+      for(const m of node.data.matchAll(/[\p{L}]+(?:[-'][\p{L}]+)*/gu)){
+        words.push({node,index:m.index,text:m[0],key:lower(m[0])});
+      }
+    }
+    const hits=new Set();
+    words.forEach((w,i)=>{
+      w.previous=words[i-1]?.key;
+      if(phrase.length>1&&phrase.every((part,j)=>words[i+j]?.key===part)){
+        words.slice(i,i+phrase.length).forEach(x=>hits.add(x));
+      }
+      if(forms.has(w.key))hits.add(w);
+      if(split.has(w.key)){
+        const particle=words.slice(i+1).reverse().find(x=>x.key===prefix);
+        if(particle){hits.add(w);hits.add(particle);}
+      }
+    });
+    for(const w of words.reverse()){
+      if(!hits.has(w))continue;
+      const token=w.node.splitText(w.index);
+      token.splitText(w.text.length);
+      const mark=document.createElement('mark');
+      mark.className='b1-study-word';
+      mark.style.setProperty('--study-ink',studyInk(el,w.previous));
+      token.replaceWith(mark);
+      mark.appendChild(token);
+    }
+  }
+}
+
+  if(state.mode==='recognition'&&state.lemmaVisibleOnFront&&typeof markStudyWords==='function'){
+    // A neutral headword must not reveal gender through the example.
+    var palette=getComputedStyle(root);
+    var ink=root.classList.contains('verb-card')?palette.getPropertyValue('--pos-verb').trim():
+      root.classList.contains('adjective-card')?palette.getPropertyValue('--pos-adjective').trim():'#6941a5';
+    markStudyWords(root,'#front-examples .multiuse-example-de,#front-examples .front-example>span:first-child',function(){return ink;});
+  }
+  (function applyAntiLeak(){
+    var shownKeys=Array.isArray(state.shownGrammarKeys)?state.shownGrammarKeys:[];
+    var activeFields=(grammar.fields||[]).filter(function(f){
+      if(shownKeys.length)return shownKeys.indexOf(f.key)>=0;
+      return f.mode!=='audio';
+    });
+
+    const hideWord=state.mode==='typing'||state.mode==='cloze'||(state.mode==='grammar'&&state.grammarPromptMode==='cn');
+    root.querySelectorAll('.speak-headword').forEach(el=>{
+      // Only the explicit word button (also used by Cmd+1) may reveal cloze audio.
+      if(hideWord && !(state.mode==='cloze' && el.matches('.desktop-system-play'))){
+        el.removeAttribute('data-speak');
+        el.disabled=true;
+        if(el.tagName==='BUTTON')el.hidden=true;
+      }else{
+        if(el.matches('.desktop-system-play'))el.hidden=false;
+        el.dataset.speak=(el.dataset.speak||'').replace(/^\s*\(?sich(?: etwas)?\)?\s+/i,'');
+      }
+    });
+    root.querySelector('#native-headword-tts span').textContent=state.mode==='cloze'?'听单词':hideWord?'单词翻面后可听':'系统发音';
+
+
+    var tenseAnswers=new Set();
+    var prefix=isVerb&&data.word.includes('/')?data.word.split('/')[0].split(/\s+/).pop().toLowerCase():'';
+    function collectTenses(field){
+      var past=/^past/.test(field.key);
+      [field.answer].concat(field.accepted||[]).forEach(function(value){
+        String(value||'').toLowerCase().split(/[/;,]/).forEach(function(part){
+          var form=part.replace(/\(.*/, '').trim().replace(/^(?:sein|haben|hat|ist|ich|er|sie|es)\s+/,'').split(/\s+/)[0];
+          if(!/^[a-zäöüß]+$/.test(form))return;
+          var variants=[form];
+          if(past){
+            var stem=form.endsWith('e')?form.slice(0,-1):form;
+            variants.push(stem+'en',form+'st',form+'t',form+'est',form+'et');
+          }
+          variants.forEach(function(v){
+            tenseAnswers.add(v);
+            if(prefix&&past&&!v.startsWith(prefix))tenseAnswers.add(prefix+v);
+          });
+        });
+      });
+    }
+    var forbiddenWords=[];
+    if(state.mode==='cloze'&&state.clozeExpected)forbiddenWords.push(...state.clozeExpected.split(/\s+/));
+    if(!state.lemmaVisibleOnFront&&/^[a-zäöüß]+$/i.test(data.word))forbiddenWords.push(data.word);
+    const degreeStems=[];
+    if(root.classList.contains('adjective-card')||data.type==='形容词'){
+      const deg=adjectiveDegrees(data.word);
+      if(deg)deg.answer.split(' · ').slice(1).join(' ').split(/\s+/).forEach(x=>{
+        if(x.length>2)degreeStems.push(x.replace(/sten$/,'st'));
+      });
+      if(!state.lemmaVisibleOnFront)degreeStems.push(data.word.toLowerCase());
+    }
+    var separablePrefixes=[];
+    var maskReflexive=false;
+    var maskNounArticle=isNoun;
+    var testedNounStems=[];
+
+    function addTokens(str){
+      String(str||'').split(/[\s\/,;()]+/).forEach(function(tok){
+        var clean=tok.replace(/^[^A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+$/g,'');
+        if(clean.length>=3&&!/^(haben|sein|werden|kein|kasus|nicht|sich|oder|und|der|die|das|den|dem|des|ein|eine|einen|einem|einer|mit|auf|für|von|vor|bei|aus|über|unter|nach|zum|zur|ins|ans|vom|am|im)$/i.test(clean)){
+          forbiddenWords.push(clean);
+        }
+      });
+    }
+
+    if(!state.lemmaVisibleOnFront){
+      var rawW=String(data.word||'');
+      addTokens(rawW.replace(/\//g,''));
+      if(rawW.indexOf('/')>=0){
+        var spParts=rawW.replace(/^\([^)]*\)\s*|^sich\s+/i,'').split('/');
+        if(spParts.length===2){
+          var pref=spParts[0].replace(/[^A-Za-zÄÖÜäöüß]/g,'').toLocaleLowerCase('de-DE');
+          var baseV=spParts[1].replace(/[^A-Za-zÄÖÜäöüß]/g,'').toLocaleLowerCase('de-DE');
+          if(pref)separablePrefixes.push(pref);
+          if(baseV.length>=3){
+            forbiddenWords.push(baseV);
+            var stBase=baseV.replace(/e?n$/,'');
+            if(stBase.length>=3){
+              ['','e','st','t','en','et','te','ten'].forEach(function(end){
+                forbiddenWords.push(stBase+end);
+                if(pref)forbiddenWords.push(pref+stBase+end);
+              });
+              if(pref){
+                forbiddenWords.push(pref+'ge'+stBase+'t');
+                forbiddenWords.push(pref+'ge'+stBase+'en');
+              }
+            }
+          }
+        }
+      }
+      if(data.clozeWord)addTokens(data.clozeWord);
+    }
+
+    activeFields.forEach(function(f){
+      var k=String(f.key||'');
+      if(isVerb&&/^(past|participle_2_aux|present_)/.test(k))collectTenses(f);
+      if(/^participle_2_aux/.test(k))forbiddenWords.push(...'habe hast hat haben habt hatte hattest hatten hattet hätte hättest hätten hättet gehabt bin bist ist sind seid sein war warst waren wart wäre wärst wären wärt gewesen sei seist seien'.split(' '));
+      if(/^(past|participle_2_aux|present_ich|present_du|present_er|word_form|usage_form)/.test(k)){
+        addTokens(f.answer);
+        (f.accepted||[]).forEach(addTokens);
+      }
+      // Short imperative and spoken first person (stelle -> stell).
+      if(k==='present_ich'&&!state.lemmaVisibleOnFront){
+        var stem=/^(?:ich\s+)?([a-zäöüß]{3,})e(?:\s|$)/i.exec(f.answer||'');
+        if(stem)addTokens(stem[1]);
+      }
+      if(k==='verb_infinitive'&&!state.lemmaVisibleOnFront){
+        addTokens(f.answer);
+      }
+      if(/plural/.test(k)&&f.answer&&!/kein\s+plural/i.test(f.answer)){
+        addTokens(f.answer);
+      }
+      if(/reflexive/.test(k)&&!/reflexive_case/.test(k)){
+        maskReflexive=true;
+      }
+      if(/fixed_pattern_.*preposition/.test(k)){
+        String(f.answer||'').split('/').forEach(function(part){
+          var m=/\b(an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)\b/i.exec(part);
+          if(m)forbiddenWords.push(m[1]);
+        });
+        // Strip parenthetical preposition giveaways like `（von + D）` from visible Chinese prompts
+        root.querySelectorAll('#mode-typing .prompt-cn, #grammar-prompt-cn .grammar-sense-prompt').forEach(function(el){
+          if(el.querySelector('.b1-use-ex-hint'))return;
+          el.childNodes.forEach(function(nd){
+            if(nd.nodeType===3&&/[（(]\s*(?:an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)\s*\+\s*[ADGN]\s*[）)]/i.test(nd.nodeValue||'')){
+              nd.nodeValue=nd.nodeValue.replace(/\s*[（(]\s*(?:an|auf|aus|bei|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)\s*\+\s*[ADGN]\s*[）)]/ig,'');
+            }
+          });
+        });
+      }
+      if(isNoun&&/^(singular|gender|pos_gender_|word_form)/.test(k)){
+        maskNounArticle=true;
+        String(f.answer||'').replace(/^(?:der|die|das)\s+/i,'').split('/').forEach(function(part){
+          var c=part.trim().replace(/^[^A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+$/g,'');
+          if(c.length>=2)testedNounStems.push(c.toLowerCase());
+        });
+      }
+    });
+
+    // If verb_reflexive is being quizzed, never leak "sich" inside the visible front headword!
+    if(maskReflexive){
+      root.querySelectorAll('.word-value').forEach(function(wv){
+        var orig=wv.textContent||'';
+        if(/\bsich\b/i.test(orig)){
+          wv.textContent=orig.replace(/^\s*(?:\(\s*sich(?:\s+etwas)?\s*\)|sich(?:\s+etwas)?)\s+/i,'').trim();
+        }
+      });
+      ['sich','mich','dich','uns','euch'].forEach(function(p){forbiddenWords.push(p);});
+    }
+
+    // Deduplicate forbidden tokens (case-insensitive)
+    var seenForb={};
+    var uniqueForb=[];
+    forbiddenWords.forEach(function(w){
+      var low=w.toLocaleLowerCase('de-DE');
+      if(!seenForb[low]){seenForb[low]=true;uniqueForb.push(low);}
+    });
+
+    const fused={an:['am','ans'],in:['im','ins'],von:['vom'],bei:['beim'],zu:['zum','zur'],auf:['aufs'],für:['fürs'],um:['ums'],durch:['durchs'],über:['übers'],unter:['unterm','unters'],vor:['vorm']};
+    for(const w of uniqueForb.slice())if(Array.isArray(fused[w]))uniqueForb.push(...fused[w]);
+
+    var containers=root.querySelectorAll('#cloze-sentence,#front-examples .front-example,.multiuse-example-de,.recognition-example-de');
+    var articleSet={'der':1,'die':1,'das':1,'den':1,'dem':1,'des':1,'ein':1,'eine':1,'einen':1,'einem':1,'einer':1,'eines':1,'mein':1,'meine':1,'meinen':1,'meinem':1,'meiner':1,'dein':1,'deine':1,'deinen':1,'deinem':1,'deiner':1,'sein':1,'seine':1,'seinen':1,'seinem':1,'seiner':1,'ihr':1,'ihre':1,'ihren':1,'ihrem':1,'ihrer':1,'kein':1,'keine':1,'keinen':1,'keinem':1,'keiner':1};
+
+    function determiner(w){
+      return articleSet[w]||/^(?:dies|jen|welch|jed|manch|solch|kein|mein|dein|sein|ihr|unser|eur|euer)(?:e|en|er|es|em)?$|^(?:am|im|beim|vom|zum|zur|ins|ans|aufs|fürs|durchs|ums)$/.test(w);
+    }
+    if(maskNounArticle){
+      activeFields.filter(f=>/^plural(?:_|$)/.test(f.key)).forEach(function(f){
+        var plural=/^die\s+([A-Za-zÄÖÜäöüß-]+)/.exec(f.answer||'');
+        if(plural)testedNounStems.push(plural[1].toLowerCase());
+      });
+    }
+    containers.forEach(function(box){
+      var spans=[].slice.call(box.querySelectorAll('.word-token,.speak-token,.cloze-audio-blank,.punct-token,[data-speak]'));
+      // Only mask individual word tokens (not the whole-sentence speak button!)
+      var tokens=spans.filter(function(el){return el.tagName!=='BUTTON'&&!el.classList.contains('speak-btn')&&!el.classList.contains('cloze-cn-toggle');});
+      var conceal=new Set();
+      if(maskNounArticle){
+        var words=tokens.map(t=>t.textContent.trim().toLowerCase().replace(/^[^a-zäöüß]+|[^a-zäöüß]+$/g,''));
+        words.forEach(function(w,i){
+          if(tokens[i].textContent==='_'&&i&&tokens[i-1].textContent==='_')return;
+          if(!tokens[i].classList.contains("cloze-audio-blank")&&!/^_+$/.test(tokens[i].textContent)&&!testedNounStems.some(st=>[st,st+'s',st+'es',st+'n',st+'en'].includes(w)))return;
+          for(var j=i-1;j>=0&&j>=i-3;j--){
+            if(/[,;.!?]$/.test(tokens[j].textContent.trim()))break;
+            if(determiner(words[j])){conceal.add(j);break;}
+            if(!/^[a-zäöüß-]{2,}e(?:m|n|r|s)?$/.test(words[j]))break;
+            if(j===i-1||determiner(words[j-1]))conceal.add(j);
+          }
+        });
+      }
+
+      var splitPast=prefix&&tokens.some(function(tok){
+        var word=tok.textContent.trim().toLowerCase();
+        return tenseAnswers.has(word)&&tenseAnswers.has(prefix+word);
+      });
+      tokens.forEach(function(tok,idx){
+        var raw=(tok.textContent||'').trim();
+        var clean=raw.replace(/^[^A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+$/g,'').toLocaleLowerCase('de-DE');
+        if(!clean)return;
+        var tense=tenseAnswers.has(clean)||(splitPast&&clean===prefix&&tok.querySelector('mark.b1-study-word'));
+        const degree=degreeStems.some(st=>clean.startsWith(st)&&/^(e|en|em|er|es)?$/.test(clean.slice(st.length)));
+        var shouldMask=degree||tense||conceal.has(idx)||uniqueForb.indexOf(clean)>=0;
+        if(!shouldMask&&separablePrefixes.indexOf(clean)>=0){
+          // Mask separable verb prefix at clause end (followed by punctuation or last token) or when long (>=4 chars)
+          var nextSiblingText=(tok.nextSibling&&tok.nextSibling.nodeType===3)?tok.nextSibling.nodeValue:'';
+          if(clean.length>=4||idx===tokens.length-1||tokens[idx+1]?.classList.contains('punct-token')||/^\s*[.,;!?]/.test(nextSiblingText)){
+            shouldMask=true;
+          }
+        }
+        if(!shouldMask&&(!state.lemmaVisibleOnFront||/名词化/.test(data.type))&&testedNounStems.some(function(st){return clean===st||clean===st+'s'||clean===st+'es'||clean===st+'n'||clean===st+'en'||(/名词化/.test(data.type)&&clean===st+'r');})){
+          shouldMask=true;
+        }
+        if(shouldMask){
+          tok.textContent='[···]';
+          tok.classList.add('anti-leak-mask');
+          tok.removeAttribute('data-speak');
+          tok.setAttribute('title','已隐藏待填答案，防止泄题');
+        }
+      });
+      const button=box.querySelector('.speak-btn')||box.nextElementSibling;
+      if(button&&button.matches('.speak-btn')){
+        const spoken=Array.from(box.querySelectorAll('.speak-token,.punct-token,.anti-leak-mask,.cloze-audio-blank'))
+          .map(el=>el.matches('.anti-leak-mask,.cloze-audio-blank')?'…':el.textContent).join(' ').replace(/_{2,}/g,'…').replace(/ +([,;.!?])/g,'$1');
+        if(!/[a-zäöüß]/i.test(spoken)){button.removeAttribute('data-speak');button.disabled=true;button.hidden=true;}
+        else button.dataset.speak=spoken;
+        if(spoken.includes('…')){button.textContent='朗读题面 🔊';button.title='只读未遮挡的部分';}
+      }
+    });
+  })();
+
+  if(isVerb&&state.mode==='typing'){
+    const help=root.querySelector('#production-grammar-help');
+    if(help)help.textContent=root.querySelector('#mode-typing .b1-sense-card input')?'各用法在卡内填写，共用项目只填一次。':'填写动词原形、变位和搭配。';
+  }
+  if(isNoun){
+    var help=root.querySelector('#production-grammar-help');
+    if(help&&state.mode==='cloze')help.textContent='补全缺词，填写中文含义和名词词形。规则变格可留空，特殊变格必填。';
+    root.querySelectorAll('input[data-grammar-key]').forEach(function(input){
+      if(/(?:^|_)(genitive|dative|accusative)$/.test(input.dataset.grammarKey))
+        input.placeholder='规则变格可留空，特殊变格必填';
+    });
+  }
+
+  if(isAdj||adjectiveDegrees(data.word)){
+    root.querySelectorAll('input[data-grammar-key="word_form"]').forEach(function(el){
+      el.placeholder='规则填原形，变音加 .，其他不规则写全三级';
+      var tip=document.createElement('small');
+      tip.textContent='规则只填原形。变音可在原形后加空格和一个点，其他不规则写原级、比较级和最高级。';
+      tip.style.cssText='display:block;font-size:0.8em;margin-top:6px';
+      el.parentElement.appendChild(tip);
+    });
+  }
+  // ==================== 3. UNIVERSAL B1 COMPLEX-SENTENCE PRODUCTION & DUAL-DIRECTION POOL ====================
+  var entries={};
+  var rawWord=String(data.word||'').trim();
+  var cleanWord=rawWord.replace(/\([^)]*\)/g,'').replace(/\//g,'').replace(/^(?:der|die|das)\s+/i,'').replace(/^sich\s+/i,'').trim();
+  var entry=Object.keys(entries).map(function(k){return entries[k];}).find(function(e){return e.sourceWord===rawWord;})||entries[cleanWord];
+
+  // Collect bilingual examples from hidden #source-bilingual on front (available on 100% of 3,544 B1 cards)
+  var local=JSON.parse((document.getElementById('b1-translations')||{}).value||'{}');
+  function cleanExample(s){
+    return String(s||'').replace(/\s*整句\s*🔊(?:\s*⌘\d+)?\s*$/u,'').replace(/,(\S)/g,', $1').trim();
+  }
+  function sentenceKey(s){
+    return cleanExample(s).normalize('NFKC').toLowerCase().replace(/[\s\p{P}\u200b]+/gu,'');
+  }
+  function uniquePairs(rows){
+    var de=new Set(),cn=new Set();
+    return rows.filter(Boolean).map(function(x){return Object.assign({},x,{de:cleanExample(x.de)});}).filter(function(x){
+      var a=sentenceKey(x.de),b=sentenceKey(x.cn);
+      if(!a||!b||de.has(a)||cn.has(b))return false;
+      de.add(a);cn.add(b);return true;
+    });
+  }
+  var bilingualPairs=[];
+  if(local.plan)bilingualPairs.push(local.plan);
+  Object.keys(local.trans||{}).forEach(function(de){
+    if(!bilingualPairs.some(function(x){return x.de===de;}))bilingualPairs.push({de:de,cn:local.trans[de]});
+  });
+  var srcBilingual=document.getElementById('source-bilingual');
+  if(srcBilingual){
+    srcBilingual.querySelectorAll('li').forEach(function(li){
+      var deEl=li.querySelector('.ex-de');
+      var cnEl=li.querySelector('.ex-cn');
+      var copy=deEl&&deEl.cloneNode(true);
+      if(copy)copy.querySelectorAll('button,a.replay-button,[role=button]').forEach(function(el){el.remove();});
+      var deText=copy?cleanExample(copy.textContent):'';
+      var cnText=cnEl?(cnEl.textContent||'').trim():'';
+      if(deText&&cnText&&!bilingualPairs.some(function(x){return x.de===deText;}))bilingualPairs.push({de:deText,cn:cnText});
+    });
+  }
+
+  bilingualPairs=uniquePairs(bilingualPairs);
+  // Headword-hidden modes MUST NOT show any German gap sentence containing the target word!
+  var headwordHidden=(state.mode==='typing'||state.mode==='listening'||state.mode==='cloze'||(state.mode==='grammar'&&state.grammarPromptMode!=='de'));
+
+  // Keep the optional non-sentence drills. Never pass off a card example as a new exercise.
+  var isCurated=!!entry;
+  var practiceLemma=entry?entry.lemma:(cleanWord||rawWord);
+  var exercises=entry&&!headwordHidden?entry.exercises.filter(x=>x.kind!=='production'&&x.kind!=='translation'&&x.grading!=='semantic'):[];
+  state.b1Practice={
+    word:practiceLemma,
+    isCurated:isCurated,
+    exercises:exercises,
+    answers:{}
+  };
+
+  var box=document.createElement('details');
+  box.className='b1-practice'+(isCurated?' b1-practice-curated':' b1-practice-dynamic');
+  box.open=true;
+
+  var title=document.createElement('summary');
+  title.textContent=isCurated
+    ? 'B1 搭配与复合句造句实战（AI 翻面自动批改）'
+    : 'B1 中译德造句（选做，翻面自动批改）';
+  box.appendChild(title);
+
+  var hint=document.createElement('p');
+  hint.className='b1-practice-hint';
+  hint.textContent='请使用当前目标词。不同义项请分别练习，同义场景可任选一道。可用自己的表达，题目没有限定时态时，按语境选择。';
+  box.appendChild(hint);
+
+  var exContainer=document.createElement('div');
+  exContainer.className='b1-exercise-list';
+  box.appendChild(exContainer);
+
+  const waiting=document.createElement('div');
+  waiting.className='b1-practice-hint';
+  waiting.textContent='暂无符合要求的新题。可以继续背词，题目就绪后会自动显示。';
+  const retry=document.createElement('button');
+  retry.type='button';retry.textContent='重新出题';
+  retry.onclick=function(){
+    retry.disabled=true;
+    pycmd('b1ai:retry-pool:'+state.key);
+    setTimeout(()=>{retry.disabled=false;},5000);
+  };
+  if(typeof pycmd==='function')waiting.append(' ',retry);
+  box.appendChild(waiting);
+  function renderPracticeList(){
+    waiting.hidden=!!state.b1Practice.aiGenerated;
+    box.hidden=false;
+    hint.hidden=!state.b1Practice.aiGenerated;
+    title.textContent='ÖSD B1 中译德造句（选做）';
+    if(state.b1Practice.exercises.some(function(x){return x.kind==='production';}))
+      title.textContent=(state.b1Practice.aiGenerated?'教材与 AI 练习':'词卡练习')+' · ÖSD B1 中译德造句（选做，翻面批改）';
+    exContainer.textContent='';
+    state.b1Practice.exercises.forEach(function(ex){
+      var label=document.createElement('label');label.className='b1-exercise';
+      var prompt=document.createElement('strong');
+      var parts=/^(中译德\s*·\s*\d+\/\d+\s+)([^｜|]+)([｜|])(.+)$/.exec(ex.promptCN)||
+        /^(中译德\s*·\s*用法\s*\d+\s*（)(.+?)(）：)(.+)$/.exec(ex.promptCN);
+      if(parts){
+        var sense=document.createElement('span'),sentenceCN=document.createElement('span');
+        sense.className='b1-prompt-sense';
+        sense.textContent=isNoun?parts[2].replace(/\b(?:der|die|das)\s+[A-ZÄÖÜ][\wäöüßÄÖÜ-]*\s*[:：]\s*/g,''):parts[2];
+        sentenceCN.className='b1-prompt-sentence';
+        sentenceCN.textContent=parts[4];
+        prompt.append(parts[1],sense,parts[3],sentenceCN);
+      }else prompt.textContent=ex.promptCN;
+      label.appendChild(prompt);
+      if(ex.sentence){
+        var sentence=document.createElement('div');
+        sentence.className='b1-exercise-sentence';
+        sentence.textContent=ex.sentence;
+        label.appendChild(sentence);
+      }
+      var input=document.createElement(ex.grading==='semantic'?'textarea':'input');
+      input.setAttribute('spellcheck','false');
+      input.setAttribute('autocorrect','off');
+      input.setAttribute('autocomplete','off');
+      input.setAttribute('autocapitalize','off');
+      input.value=state.b1Practice.answers[ex.id]||'';
+      input.placeholder=(ex.grading==='semantic'
+          ? '写一句自然的德语，注意动词位置和介词搭配…'
+          : '填写空缺的介词/冠词或固定搭配动词');
+      input.addEventListener('input',function(){
+        state.b1Practice.answers[ex.id]=input.value;
+        save();
+      });
+      label.appendChild(input);
+      exContainer.appendChild(label);
+    });
+    exContainer.dispatchEvent(new Event("b1-practice-rendered"));
+  }
+  renderPracticeList();
+
+  // Receive AI-prefetched non-repeating B1 sentences (generated by Gemini Flash-Lite before/as card loads)
+  window.__b1ApplyGeneratedPool=function(payload){
+    if(!payload||payload.key!==state.key||!Array.isArray(payload.items)||!payload.items.length)return;
+    if(isCurated&&!payload.items[0].sense)return;
+    function norm(s){return String(s||'').toLowerCase().replace(/[\s.,?!，。？！]/g,'');}
+    var items=uniquePairs(payload.items).filter(function(x){
+      return x&&x.pattern&&x.sense&&x.de.split(/\s+/).length>=9&&x.de.split(/\s+/).length<=16&&/[一-鿿]/.test(x.cn||'')&&
+        !bilingualPairs.some(function(pair){return norm(pair.de)===norm(x.de)||norm(pair.cn)===norm(x.cn);});
+    });
+    if(items.length<2||items.length!==payload.items.length)return;
+    payload={items:items};
+    // Never clobber text the user has already started typing!
+    var hasTyped=Object.keys(state.b1Practice.answers||{}).some(function(k){return !!(state.b1Practice.answers[k]||'').trim();});
+    if(hasTyped||document.activeElement?.matches('.b1-exercise textarea,.b1-exercise input'))return;
+    var rot=0;try{rot=parseInt(sessionStorage.getItem('a2AppearanceCounter')||'0',10)||0;}catch(e){}
+    var newList=[];
+    {
+      var senses=Array.from(new Set(payload.items.map(function(x){return x.sense;})));
+      var tasks=(senses.length===1?[senses[0],senses[0]]:senses).map(function(sense,i,all){
+        var group=payload.items.filter(function(x){return x.sense===sense;});
+        var x=group[(rot+i)%group.length];
+        return {id:'b1-sense-'+i,kind:'production',grading:'semantic',
+          promptCN:'中译德 · '+(i+1)+'/'+all.length+'　'+sense+'｜'+x.cn,
+          accepted:[x.de],source:x.source||"AI 自拟",sourceUrl:x.sourceUrl,targetPattern:x.pattern,reviewWord:x.reviewWord,explanationCN:'常用搭配 · '+x.pattern+(x.reviewWord?'　顺带复习 · '+x.reviewWord:'')};
+      });
+      newList=(isCurated?exercises.filter(function(x){return x.grading!=='semantic';}):[]).concat(tasks);
+    }
+    if(!newList.some(function(x){return x.kind==='production';}))return;
+    if(state.b1Practice.aiGenerated&&JSON.stringify(newList)===JSON.stringify(state.b1Practice.exercises))return;
+    state.b1Practice.aiGenerated=true;
+    state.b1Practice.exercises=newList;
+    renderPracticeList();
+    save();
+  };
+
+  if(Array.isArray(local.generated))window.__b1ApplyGeneratedPool({key:state.key,items:local.generated});
+  root.appendChild(box);
+
+  // ==================== 4. HIGH-EFFICIENCY INPUT UX (INLINE PER-USE, 3-TIER CN, PLURAL PILLS, UMLAUT, ENTER FLOW) ====================
+  (function enhanceInputEfficiency(){
+    var cardMeta=(local&&local.cardMeta)||{tier:'new'};
+    var tier=cardMeta.tier||'new';
+    if(state.retryKey&&/^sense_meaning_/.test(state.retryKey))tier='new';
+
+    // 4a. Inline per-usage inputs directly inside each `用法 k` example card (zero scrolling up/down!)
+    var hasMeaningRecall=!!root.querySelector('input[data-grammar-key^="sense_meaning_"]');
+    var useCards=[].slice.call(root.querySelectorAll('#front-examples .multiuse-example-row, #multiuse-example-context .multiuse-example-row, #grammar-prompt-de .grammar-sense-prompt'));
+    if(useCards.length>=2){
+      useCards.forEach(function(card,idx){
+        var n=idx+1;
+        var matchedWraps=[];
+        root.querySelectorAll('[data-grammar-key]').forEach(function(inp){
+          var k=inp.getAttribute('data-grammar-key')||'';
+          if(k==='sense_meaning_'+n||new RegExp('_use_'+n+'$').test(k)){
+            var w=inp.closest('.grammar-fill-item');
+            if(w&&!card.contains(w)){
+              if(k==='sense_meaning_'+n)w.classList.add('b1-inline-meaning');
+              matchedWraps.push(w);
+            }
+          }
+        });
+        if(matchedWraps.length){
+          var slot=document.createElement('div');
+          slot.className='b1-inline-use-inputs';
+          matchedWraps.forEach(function(w){slot.appendChild(w);});
+          card.appendChild(slot);
+        }
+      });
+    }
+    // ANTI-LEAK: When Chinese meaning recall is active on front, never show Chinese meaning clues
+    // inside sibling `.grammar-fill-prompt` hints (e.g. `用法 1 · 走掉；逃走` right under `用法 1 中文含义`)!
+    if(hasMeaningRecall){
+      root.querySelectorAll('.grammar-fill-item .grammar-fill-prompt').forEach(function(pr){
+        if(!pr.classList.contains('grammar-fill-prompt-de')){
+          pr.style.display='none';
+        }
+      });
+    }
+
+    // 4b. 3-Tier Chinese meaning recall: new=active typing, seen=1-click 4-option choice, mature=auto-reduced oral recall
+    var meaningInputs=[].slice.call(root.querySelectorAll('input[data-grammar-key^="sense_meaning_"]'));
+    if(meaningInputs.length){
+      if(tier==='mature'){
+        state.b1MatureMeaningOptional=true;
+        meaningInputs.forEach(function(inp){
+          var wrap=inp.closest('.grammar-fill-item');
+          if(!wrap)return;
+          inp.dataset.b1Optional='1';
+          inp.style.display='none';
+          var pill=document.createElement('button');
+          pill.type='button';pill.tabIndex=-1;pill.className='b1-mature-skip-btn';
+          pill.textContent='熟词减负 · 口头默念即可（点击可补填）';
+          pill.addEventListener('click',function(){
+            inp.style.display='';pill.style.display='none';inp.focus();
+          });
+          wrap.appendChild(pill);
+        });
+      }else if(tier==='seen'){
+        var wrongPool=(Array.isArray(data.wrongMeanings)?data.wrongMeanings:[]).filter(Boolean);
+        var seedN=Number(state.b1Turn)||0;
+        meaningInputs.forEach(function(inp,mIdx){
+          var k=inp.getAttribute('data-grammar-key');
+          var fld=(grammar.fields||[]).find(function(f){return f.key===k;});
+          if(!fld||!fld.answer)return;
+          var shortCorrect=String(fld.answer).split(/[；;]/)[0].trim();
+          if(shortCorrect.length>22)shortCorrect=shortCorrect.split(/[、，,]/)[0].trim();
+          var opts=[shortCorrect];
+          for(var i=0;i<wrongPool.length&&opts.length<4;i++){
+            var cand=String(wrongPool[(seedN+mIdx*3+i)%wrongPool.length]).split(/[；;]/)[0].trim();
+            if(cand&&cand!==shortCorrect&&opts.indexOf(cand)<0)opts.push(cand);
+          }
+          if(opts.length<2)return;
+          // Deterministic shuffle so correct answer isn't always first
+          opts.sort(function(a,b){
+            var ha=0,hb=0;
+            for(var x=0;x<a.length;x++)ha=(ha*31+a.charCodeAt(x)+seedN+mIdx)%997;
+            for(var y=0;y<b.length;y++)hb=(hb*31+b.charCodeAt(y)+seedN+mIdx)%997;
+            return ha-hb;
+          });
+          var bar=document.createElement('div');
+          bar.className='b1-meaning-choices';
+          opts.forEach(function(opt,oIdx){
+            var btn=document.createElement('button');
+            btn.type='button';btn.tabIndex=-1;btn.className='b1-meaning-opt';btn.dataset.optValue=opt;
+            btn.textContent=(oIdx+1)+'. '+opt;
+            btn.addEventListener('click',function(){
+              inp.value=opt;
+              inp.dispatchEvent(new Event('input',{bubbles:true}));
+              bar.querySelectorAll('.b1-meaning-opt').forEach(function(b){b.classList.toggle('is-selected',b===btn);});
+            });
+            bar.appendChild(btn);
+          });
+          var wrap=inp.closest('.grammar-fill-item');
+          if(wrap)wrap.appendChild(bar);
+        });
+      }
+    }
+
+    // 4c. Merge plural box into singular box ("单数 + 复数合填") & attach unified plural quick-pill bar
+    var pluralPills=[
+      {code:'-',key:'5'},{code:'-e',key:'6'},{code:'-n',key:'7'},
+      {code:'-en',key:'8'},{code:'.e',key:'9'},{code:'.er',key:'0'},
+      {code:'-er',key:''},{code:'-s',key:''},{code:'.',key:''},{code:'x',key:''}
+    ];
+    root.querySelectorAll('input[data-grammar-key="plural"], input[data-grammar-key*="_plural_"], input[data-grammar-key$="_plural"]').forEach(function(plInp){
+      var plKey=plInp.getAttribute('data-grammar-key')||'';
+      var sgKey=(plKey==='plural')?'singular':plKey.replace('plural','singular');
+      var sgInp=root.querySelector('input[data-grammar-key="'+sgKey+'"]');
+      var sgField=(grammar.fields||[]).find(f=>f.key===sgKey);
+      if(sgInp&&sgField&&/^(?:kein Singular|—)$/i.test(sgField.answer.trim())){
+        sgInp.placeholder='无单数可留空';
+        plInp.placeholder='die + 完整复数';
+        return;
+      }
+      var plWrap=plInp.closest('.grammar-fill-item');
+      var targetInp=sgInp||plInp;
+      var targetWrap=targetInp.closest('.grammar-fill-item');
+      if(sgInp&&plWrap&&targetWrap){
+        // Hide the standalone plural box; singular box now collects BOTH singular + plural in one line!
+        plWrap.style.display='none';
+        plInp.style.display='none';
+        plInp.dataset.b1MergedPlural='1';
+        sgInp.dataset.b1HasPluralPills='1';
+        var cap=targetWrap.querySelector('span');
+        if(cap&&!/复数/.test(cap.textContent||'')){
+          cap.textContent=(cap.textContent||'单数').replace(/单数（含冠词）|德语单数（含冠词）|单数/,'单复数合填（冠词+词+复数）');
+        }
+        targetInp.placeholder=state.lemmaVisibleOnFront
+          ? '冠词+复数：如 s .er / r .e（无复数加 x 或 k）'
+          : '单复数合填：如 s Buch .er / r Ball .e（无复数加 x 或 k）';
+      }
+      if(!targetWrap||targetWrap.querySelector('.b1-plural-pills'))return;
+      var bar=document.createElement('div');bar.className='b1-plural-pills';
+      appendUmlauts(bar,targetInp);
+      pluralPills.forEach(function(item){
+        var b=document.createElement('button');
+        b.type='button';b.tabIndex=-1;b.className='b1-plural-pill';
+        b.dataset.pluralCode=item.code;
+        if(item.key)b.dataset.pluralKey=item.key;
+        b.textContent=item.key?item.key+' ':'';
+        if(item.code.startsWith('.')){
+          // Same umlaut sign as the answer heading, independent of font support.
+          var suffix=item.code.slice(1);
+          b.setAttribute('aria-label',(item.key?item.key+' ':'')+'变音'+(suffix?'加 '+suffix:''));
+          b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 22" aria-hidden="true"><rect x="1" y="12" width="22" height="3.5" rx="1"/><circle cx="8" cy="5" r="2.3"/><circle cx="16" cy="5" r="2.3"/></svg>');
+          b.append(suffix);
+        }else b.append(item.code==='x'?'x / k 无复数':item.code);
+        b.addEventListener('click',function(){
+          if(sgInp){
+            var cur=(sgInp.value||'').replace(/\s+(?:\.(?:er|e|en|n)?|¨(?:er|e|en|n)?|-|-?(?:nen|en|er|e|n|s)|0|[xk]|kpl)$/i,'').trim();
+            sgInp.value=cur?(cur+' '+item.code):item.code;
+            sgInp.dispatchEvent(new Event('input',{bubbles:true}));
+          }else{
+            plInp.value=item.code;
+            plInp.dispatchEvent(new Event('input',{bubbles:true}));
+          }
+          bar.querySelectorAll('.b1-plural-pill').forEach(function(x){x.classList.toggle('is-selected',x===b);});
+        });
+        bar.appendChild(b);
+      });
+      targetWrap.appendChild(bar);
+    });
+
+    // 4c-2. Anti-leak uniform Fixed Preposition input on ALL nouns, adjectives & verbs:
+    //   - Real fixed_pattern_*_preposition inputs keep required grading, but share the EXACT same neutral
+    //     label & placeholder so the UI never leaks whether a word has a fixed preposition.
+    //   - Words WITHOUT a fixed preposition get an identical optional input (leave blank = silent pass).
+    var fpPh='无固定搭配可留空；有则填如 von + D / auf + A';
+    var realFpInputs=[].slice.call(root.querySelectorAll('input[data-grammar-key*="preposition"]'));
+    if(realFpInputs.length===1){
+      var fpWrap=realFpInputs[0].closest('.grammar-fill-item');
+      if(fpWrap){
+        var fpSpan=fpWrap.querySelector('span:not(.grammar-fill-prompt)');
+        if(fpSpan&&!/用法\s*\d/.test(fpSpan.textContent||''))fpSpan.textContent=state.key==='B1:versinken'?'常用搭配（介词 + 格）':'固定搭配（介词+格）';
+        var fpPr=fpWrap.querySelector('.grammar-fill-prompt');
+        if(fpPr&&!/用法\s*\d/.test(fpPr.textContent||''))fpPr.style.display='none';
+      }
+      realFpInputs[0].placeholder=fpPh;
+    }else if(!realFpInputs.length&&(isNoun||isAdj||isVerb)){
+      var activeGrid=[].slice.call(root.querySelectorAll('.grammar-fill-grid')).find(function(g){
+        if(!g.querySelector('input'))return false;
+        var sec=g.closest('.mode-panel,section');
+        if(sec&&(sec.hidden||sec.style.display==='none'))return false;
+        return true;
+      });
+      if(activeGrid&&!activeGrid.querySelector('input[data-grammar-key="b1_optional_fixed_prep"]')){
+        var optItem=document.createElement('label');
+        optItem.className='grammar-fill-item';
+        var optLbl=document.createElement('span');
+        optLbl.textContent='固定搭配（介词+格）';
+        var optInp=document.createElement('input');
+        optInp.type='text';
+        optInp.setAttribute('data-grammar-key','b1_optional_fixed_prep');
+        optInp.dataset.b1Optional='1';
+        optInp.placeholder=fpPh;
+        optInp.setAttribute('spellcheck','false');
+        optInp.setAttribute('autocorrect','off');
+        optInp.setAttribute('autocomplete','off');
+        optInp.setAttribute('autocapitalize','off');
+        optInp.value=state.b1OptionalFixedPrep||'';
+        optInp.addEventListener('input',function(){
+          state.b1OptionalFixedPrep=optInp.value;
+          save();
+        });
+        optItem.appendChild(optLbl);
+        optItem.appendChild(optInp);
+        var firstMeaningItem=activeGrid.querySelector('input[data-grammar-key^="sense_meaning_"]');
+        var insertBeforeNode=firstMeaningItem?firstMeaningItem.closest('.grammar-fill-item'):null;
+        if(insertBeforeNode&&insertBeforeNode.parentElement===activeGrid){
+          activeGrid.insertBefore(optItem,insertBeforeNode);
+        }else{
+          activeGrid.appendChild(optItem);
+        }
+      }
+    }
+
+    // 4d. Zero-conflict German umlaut shortcut:
+    //   - Single-word/grammar <input>: BOTH `a./o./u./s.` AND `a:/o:/u:/s:` -> ä/ö/ü/ß (preserving plural suffix `.`/`.e`/`.er` & `k. Pl.`)
+    //   - Sentence <textarea>: `a:/o:/u:/s:` -> ä/ö/ü/ß (never breaks sentence-ending `.`!)
+    var umlautMap={'a':'ä','o':'ö','u':'ü','A':'Ä','O':'Ö','U':'Ü','s':'ß'};
+    var umlautBar=document.createElement('div');
+    umlautBar.className='b1-umlaut-bar';umlautBar.hidden=true;
+    var activeDeInput=null;
+    function appendUmlauts(bar,target){
+      ['ä','ö','ü','ß'].forEach(function(ch,uIdx){
+        var b=document.createElement('button');
+        b.type='button';b.tabIndex=-1;b.className='b1-umlaut-key';b.dataset.umlautChar=ch;
+        b.textContent=(uIdx+1)+' '+ch;
+        b.addEventListener('click',function(ev){
+          ev.preventDefault();
+          var input=target||activeDeInput;
+          if(!input)return;
+          input.focus();
+          var st=input.selectionStart!=null?input.selectionStart:input.value.length;
+          var en=input.selectionEnd!=null?input.selectionEnd:input.value.length;
+          input.value=input.value.slice(0,st)+ch+input.value.slice(en);
+          try{input.setSelectionRange(st+1,st+1);}catch(e){}
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+        });
+        bar.appendChild(b);
+      });
+    }
+    appendUmlauts(umlautBar,null);
+    function isGermanInput(el){
+      if(!el||!el.tagName)return false;
+      var tag=el.tagName.toUpperCase();
+      if(tag!=='INPUT'&&tag!=='TEXTAREA')return false;
+      var k=el.getAttribute('data-grammar-key')||'';
+      if(/^sense_meaning_/.test(k))return false;
+      return true;
+    }
+    root.addEventListener('input',function(ev){
+      var el=ev.target;
+      if(ev.isComposing||!isGermanInput(el))return;
+      var v=el.value||'';
+      var isSingleInput=el.tagName.toUpperCase()==='INPUT';
+      var key=el.getAttribute('data-grammar-key')||'';
+      var isPluralInput=/(?:^|_)plural(?:_|$)/.test(key);
+      var replaced=v.replace(/([aouAOUs]):/g,function(_,c){return umlautMap[c]||c;});
+      if(isSingleInput&&!/^\s*k\.\s*pl\.?\s*$/i.test(replaced)&&!(isPluralInput&&/^\s*[\.。](?:er|e|en|n)?\s*$/i.test(replaced))){
+        replaced=replaced.replace(/([aouAOUs])[\.。]/g,function(_,c){return umlautMap[c]||c;});
+      }
+      if(replaced!==v){
+        var pos=el.selectionStart!=null?el.selectionStart:v.length;
+        var diff=v.length-replaced.length;
+        el.value=replaced;
+        try{el.setSelectionRange(Math.max(0,pos-diff),Math.max(0,pos-diff));}catch(e){}
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+    },true);
+    root.addEventListener('focusin',function(ev){
+      var el=ev.target;
+      if(isGermanInput(el)){
+        activeDeInput=el;
+        umlautBar.hidden=false;
+        var host=el.closest('.grammar-fill-item,.b1-exercise')||el.parentElement;
+        if(host&&host.querySelector('.b1-plural-pills'))umlautBar.remove();
+        else if(host)host.appendChild(umlautBar);
+      }else{
+        activeDeInput=null;
+        umlautBar.hidden=true;
+      }
+    },true);
+
+    root.addEventListener('mousedown',function(ev){
+      if(ev.target.closest('.b1-plural-pill,.b1-meaning-opt,.b1-umlaut-key'))ev.preventDefault();
+    },true);
+    // Keep Tab / Shift+Tab jumping strictly between inputs (never stopping on helper/speak/pill/summary controls)
+    root.querySelectorAll('.b1-plural-pill,.b1-meaning-opt,.b1-umlaut-key,.b1-mature-skip-btn,.speak-btn,.example-cn-toggle,.cloze-cn-toggle,.b1-natural-play,.b1-compact-switch,.desktop-system-play,summary').forEach(function(btn){
+      btn.tabIndex=-1;
+    });
+
+    // 4e. Full-keyboard navigation: Tab / Shift+Tab / Enter glide through inputs & auto-scroll the page smoothly!
+    function visibleInputs(includeTextarea){
+      var sel=includeTextarea?'input[type="text"],input:not([type]),textarea':'input[type="text"],input:not([type])';
+      var hasLayout=false;
+      try{hasLayout=!!(document.body&&document.body.getBoundingClientRect&&document.body.getBoundingClientRect().width>0);}catch(e){}
+      return [].slice.call(root.querySelectorAll(sel)).filter(function(x){
+        if(x.disabled||x.readOnly||x.hidden||x.style.display==='none'||x.dataset.b1MergedPlural==='1'||x.closest('.b1-omit')||x.closest('[hidden]'))return false;
+        if(x.id==='quiz-data'||x.id==='grammar-quiz-data'||x.id==='b1-translations'||x.id==='b1-card-audit')return false;
+        var p=x;
+        while(p&&p!==root){
+          if(p.hidden||(p.style&&p.style.display==='none'))return false;
+          if(p.tagName&&p.tagName.toUpperCase()==='DETAILS'&&!p.open)return false;
+          if(typeof window.getComputedStyle==='function'){
+            try{
+              var cs=window.getComputedStyle(p);
+              if(cs&&(cs.display==='none'||cs.visibility==='hidden'))return false;
+            }catch(e){}
+          }
+          p=p.parentElement;
+        }
+        if(hasLayout&&x.getClientRects&&x.getClientRects().length===0)return false;
+        return true;
+      });
+    }
+    function focusAndScroll(el){
+      if(!el)return;
+      el.focus();
+      var anchor=el.closest('.grammar-fill-item,.b1-exercise')||el;
+      if(anchor&&typeof anchor.scrollIntoView==='function'){
+        try{anchor.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});}
+        catch(e){try{anchor.scrollIntoView();}catch(ignored){}}
+      }
+    }
+    root.addEventListener('focusin',function(ev){
+      var el=ev.target;
+      if(!el||!el.tagName)return;
+      var tag=el.tagName.toUpperCase();
+      if(tag!=='INPUT'&&tag!=='TEXTAREA')return;
+      var anchor=el.closest('.grammar-fill-item,.b1-exercise')||el;
+      if(anchor&&typeof anchor.scrollIntoView==='function'){
+        try{anchor.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});}
+        catch(e){try{anchor.scrollIntoView();}catch(ignored){}}
+      }
+    },true);
+    // Anki can focus #typeans before the first keyboard interaction.
+    var startedAnswer=false;
+    function markAnswer(ev){
+      if(ev.target.closest&&ev.target.closest('input,textarea,.b1-meaning-opt,.b1-umlaut-key,.b1-plural-pill'))startedAnswer=true;
+    }
+    ['pointerdown','input','compositionstart'].forEach(function(name){root.addEventListener(name,markAnswer,true);});
+    function flipShortcut(ev){
+      if(ev.isComposing||ev.keyCode===229)return;
+      if(root.isConnected && (ev.key===' '||ev.code==='Space')){
+        var target=ev.target;
+        if(!(target && (target.isContentEditable || /^(INPUT|TEXTAREA)$/.test(target.tagName)))){
+          ev.preventDefault();ev.stopImmediatePropagation();
+        }
+        return;
+      }
+      if(!root.isConnected)return;
+      // Global cyclic Tab / Shift+Tab: first Tab ALWAYS lands on the first fillable input, and wraps around at both ends!
+      if(ev.key==='Tab'&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){
+        var tabList=visibleInputs(true);
+        if(tabList.length){
+          ev.preventDefault();ev.stopImmediatePropagation();
+          if(ev.repeat)return;
+          var curIdxT=tabList.indexOf(document.activeElement);
+          if(!startedAnswer&&!ev.shiftKey&&state.mode==='cloze'&&curIdxT>0)curIdxT=-1;
+          startedAnswer=true;
+          var nextIdxT=curIdxT<0
+            ?(ev.shiftKey?tabList.length-1:0)
+            :(ev.shiftKey?(curIdxT-1+tabList.length)%tabList.length:(curIdxT+1)%tabList.length);
+          focusAndScroll(tabList[nextIdxT]);
+          return;
+        }
+      }
+      if(ev.key==='Enter')startedAnswer=true;
+      if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)){
+        ev.preventDefault();ev.stopPropagation();
+        save();
+        if(typeof pycmd==='function'){try{pycmd('ans');}catch(e){}}
+        return;
+      }
+      // Cmd+K -> toggle all Chinese example translations on the front
+      if((ev.metaKey||ev.ctrlKey)&&!ev.altKey&&String(ev.key||'').toLowerCase()==='k'){
+        var cnToggles=[].slice.call(root.querySelectorAll('.example-cn-toggle,.cloze-cn-toggle'));
+        if(cnToggles.length){
+          ev.preventDefault();ev.stopPropagation();
+          var anyHidden=cnToggles.some(function(b){
+            var p=b.closest('.front-example,.multiuse-example-row,.cloze-sentence,.b1-use-ex-row')||b.parentElement;
+            var rev=p&&p.querySelector('.example-cn-reveal');
+            return !rev||rev.hidden;
+          });
+          cnToggles.forEach(function(b){
+            var p=b.closest('.front-example,.multiuse-example-row,.cloze-sentence,.b1-use-ex-row')||b.parentElement;
+            var rev=p&&p.querySelector('.example-cn-reveal');
+            var isHidden=!rev||rev.hidden;
+            if(anyHidden?isHidden:!isHidden)b.click();
+          });
+          return;
+        }
+      }
+      // Plain 5/6/7/8/9/0 inside combined singular+plural input -> 1-key plural suffix append (-, -e, -n, -en, .e, .er)
+      if(!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&/^[567890]$/.test(ev.key||'')){
+        var aeP=document.activeElement;
+        if(aeP&&aeP.dataset&&aeP.dataset.b1HasPluralPills==='1'){
+          var pWrap=aeP.closest('.grammar-fill-item');
+          var pBtn=pWrap&&pWrap.querySelector('.b1-plural-pill[data-plural-key="'+ev.key+'"]');
+          if(pBtn){
+            ev.preventDefault();ev.stopPropagation();
+            pBtn.click();
+            return;
+          }
+        }
+      }
+      // Front-side 1/2/3/4 shortcuts (back side keeps Anki's native 1-4 rating keys!):
+      //  - In/near a Chinese meaning choice box: 1-4 (or Cmd+Alt+1-4) picks option 1-4 and advances
+      //  - In a German word input (non-reflexive/non-case): 1-4 (or Cmd+Alt+1-4) inserts ä/ö/ü/ß
+      //  - In a multiline CN->DE textarea: Cmd+Alt+1-4 inserts ä/ö/ü/ß (plain 1-4 still types numbers like "180 Grad")
+      var numIdx={'1':0,'2':1,'3':2,'4':3}[ev.key];
+      if(numIdx===undefined&&ev.code&&/^Digit[1234]$/.test(ev.code))numIdx=Number(ev.code.slice(5))-1;
+      if(numIdx!==undefined&&((!ev.metaKey&&!ev.ctrlKey&&!ev.altKey)||((ev.metaKey||ev.ctrlKey)&&ev.altKey))){
+        var ae=document.activeElement;
+        var tag=ae&&ae.tagName?ae.tagName.toUpperCase():'';
+        var k=ae&&ae.getAttribute?ae.getAttribute('data-grammar-key')||'':'';
+        // 1) Chinese meaning 4-option choice
+        var mWrap=(ae&&ae.closest&&ae.closest('.grammar-fill-item'))||null;
+        var mBar=mWrap?mWrap.querySelector('.b1-meaning-choices'):null;
+        if(mBar){
+          var optBtn=mBar.querySelectorAll('.b1-meaning-opt')[numIdx];
+          if(optBtn){
+            ev.preventDefault();ev.stopPropagation();
+            optBtn.click();
+            var listM=visibleInputs(true);
+            var curM=ae?listM.indexOf(ae):-1;
+            if(curM>=0&&curM+1<listM.length){focusAndScroll(listM[curM+1]);}
+            return;
+          }
+        }
+        // 2) Umlaut quick insert (ä ö ü ß)
+        var isRefOrCase=/reflexive|verb_case/.test(k);
+        var allowPlain=(tag==='INPUT'&&isGermanInput(ae)&&!isRefOrCase&&!ev.metaKey&&!ev.ctrlKey);
+        var allowCmd=((tag==='INPUT'||tag==='TEXTAREA')&&isGermanInput(ae)&&(ev.metaKey||ev.ctrlKey));
+        if(allowPlain||allowCmd){
+          var ch=['ä','ö','ü','ß'][numIdx];
+          ev.preventDefault();ev.stopPropagation();
+          var st=ae.selectionStart!=null?ae.selectionStart:ae.value.length;
+          var en=ae.selectionEnd!=null?ae.selectionEnd:ae.value.length;
+          ae.value=ae.value.slice(0,st)+ch+ae.value.slice(en);
+          try{ae.setSelectionRange(st+1,st+1);}catch(e){}
+          ae.dispatchEvent(new Event('input',{bubbles:true}));
+        }
+      }
+    }
+    if(window._b1FlipKeyHandler){document.removeEventListener('keydown',window._b1FlipKeyHandler,true);}
+    window._b1FlipKeyHandler=flipShortcut;
+    document.addEventListener('keydown',flipShortcut,true);
+
+    root.addEventListener('keydown',function(ev){
+      var el=ev.target;
+      if(!el||!el.tagName)return;
+      var tag=el.tagName.toUpperCase();
+      if(ev.isComposing||ev.keyCode===229||ev.key!=='Enter'||tag!=='INPUT')return;
+      var all=visibleInputs(false);
+      var curIdx=all.indexOf(el);
+      if(curIdx<0)return;
+      for(var i=curIdx+1;i<all.length;i++){
+        if(all[i].dataset.b1Optional==='1'&&all[i].dataset.grammarKey!=='b1_optional_fixed_prep')continue;
+        ev.preventDefault();
+        focusAndScroll(all[i]);
+        return;
+      }
+    },true);
+
+    // 4f. Live typing color feedback (purely reflects what the user typed — ZERO answer leak!)
+    // Matches the deck's exact gender/POS palette + purple for plural!
+
+  function nounForm(value){
+    return value.trim().match(/^(?:(der|die|das|[res])\s+)?([a-zäöüß-]+)$/i);
+  }
+  function paintPlural(parent, singular, plural){
+    if(singular.length>80||plural.length>80)return false;
+    const a=Array.from(singular), b=Array.from(plural);
+    const lengths=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+    for(let i=a.length-1;i>=0;i--){
+      for(let j=b.length-1;j>=0;j--){
+        lengths[i][j]=a[i]===b[j]?1+lengths[i+1][j+1]:Math.max(lengths[i+1][j],lengths[i][j+1]);
+      }
+    }
+    parent.textContent='';
+    let i=0,j=0;
+    while(j<b.length){
+      if(i<a.length&&a[i]===b[j]){
+        parent.appendChild(document.createTextNode(b[j++]));
+        i++;
+      }else if(i<a.length&&lengths[i+1][j]>=lengths[i][j+1]){
+        i++;
+      }else{
+        const change=document.createElement('span');
+        change.className='b1-plural-change';
+        change.textContent=b[j++];
+        parent.appendChild(change);
+      }
+    }
+    return true;
+  }
+    var colorClasses=['b1-tint-m','b1-tint-f','b1-tint-n','b1-tint-pl','b1-tint-verb','b1-tint-adj','b1-tint-ref'];
+    // Moving a focused input into a new wrapper blurs it in Chromium.
+    // Create the mirror host before the first keystroke, never on input.
+    root.querySelectorAll('input[data-grammar-key],input#typeans').forEach(function(el){
+      if(!/^(?:singular|pos_gender_|word_form|usage_form)/.test(el.dataset.grammarKey||'')&&el.id!=='typeans')return;
+      if(el.parentElement.classList.contains('b1-rich-input-wrap'))return;
+      var host=document.createElement('div');
+      host.className='b1-rich-input-wrap';
+      el.before(host);
+      host.appendChild(el);
+    });
+    function applyLiveInputTint(el){
+      if(!el||el.tagName.toUpperCase()!=='INPUT')return;
+      var k=el.getAttribute('data-grammar-key')||'';
+      if(/^sense_meaning_/.test(k))return;
+      colorClasses.forEach(function(c){el.classList.remove(c);});
+      var v=(el.value||'').trim();
+      if(!v){
+        el.classList.remove('b1-has-mirror');
+        var oldMir=el.parentElement&&el.parentElement.querySelector('.b1-rich-mirror');
+        if(oldMir)oldMir.hidden=true;
+        return;
+      }
+      // Reflexive input: j / y / 1 / s / sich -> vivid purple accent
+      if(/reflexive/.test(k)&&!/reflexive_case/.test(k)){
+        if(/^(?:j|ja|y|yes|1|s|sich|是|反身)$/i.test(v))el.classList.add('b1-tint-ref');
+        return;
+      }
+      // Standalone plural input -> purple
+      if(/(?:^|_)plural(?:_|$)/.test(k)){
+        el.classList.add('b1-tint-pl');
+        return;
+      }
+      // Singular / combined singular+plural / headword / word_form / cloze input
+      if(/^(?:singular|pos_gender_|word_form|usage_form)/.test(k)||el.id==='typeans'){
+        var normV=v.replace(/。/g,'.');
+        var gCls='';
+        if(/^(?:der(?:\s|$)|r(?:\s|$))/i.test(normV))gCls='b1-tint-m';
+        else if(/^(?:die(?:\s|$)|e(?:\s|$))/i.test(normV))gCls='b1-tint-f';
+        else if(/^(?:das(?:\s|$)|s(?:\s|$))/i.test(normV))gCls='b1-tint-n';
+        // Preserve exact original spacing & punctuation for pixel-perfect inline dual-color mirror!
+        var rawVal=el.value||'';
+        var slashRaw=/^(\s*.+?)(\s*[/,，]\s*)(.*)$/.exec(rawVal);
+        var spaceRaw=!slashRaw&&/^(\s*.+?)(\s+)((?:[\.。](?:er|e|en|n)?|¨(?:er|e|en|n)?|-|-?(?:nen|en|er|e|n|s)|0|[xk]|kpl|kein\s+plural)\s*)$/i.exec(rawVal);
+        var rawM=slashRaw||spaceRaw||/^(\s*(?:der|die|das|[res])\s+\S+)(\s+)((?:die\s+)?[a-zäöüß][a-zäöüß-]*\s*)$/i.exec(rawVal);
+        if(gCls)el.classList.add(gCls);
+        else if(rawM)el.classList.add('b1-tint-pl');
+        var host=el.parentElement;
+        var mirror=host?host.querySelector('.b1-rich-mirror'):null;
+        if(rawM&&host){
+          if(!mirror){
+            mirror=document.createElement('div');
+            mirror.className='b1-rich-mirror';
+            mirror.setAttribute('aria-hidden','true');
+            host.insertBefore(mirror,el);
+            el.addEventListener('scroll',function(){mirror.scrollLeft=el.scrollLeft||0;});
+          }
+          mirror.hidden=false;
+          mirror.textContent='';
+          var sgS=document.createElement('span');
+          sgS.className='b1-mir-sg '+(gCls||'');
+          sgS.textContent=rawM[1];
+          var sepS=document.createElement('span');
+          sepS.className=slashRaw?'b1-mir-sep b1-mir-pl':'b1-mir-sep';
+          sepS.textContent=rawM[2];
+          var plS=document.createElement('span');
+          plS.className='b1-mir-pl';
+          plS.textContent=rawM[3];
+          const sg=nounForm(rawM[1]), pl=nounForm(rawM[3]);
+          if(gCls&&sg&&pl&&!/^(?:[enks]|er|nen|en|kpl)$/i.test(pl[2])){
+            const word=document.createElement('span');
+            if(paintPlural(word,sg[2],pl[2])){
+              const index=rawM[3].lastIndexOf(pl[2]);
+              plS.className='b1-plural-full '+gCls;
+              plS.replaceChildren(document.createTextNode(rawM[3].slice(0,index)),word,
+                document.createTextNode(rawM[3].slice(index+pl[2].length)));
+            }
+          }
+          mirror.appendChild(sgS);
+          mirror.appendChild(sepS);
+          mirror.appendChild(plS);
+          mirror.scrollLeft=el.scrollLeft||0;
+          el.classList.add('b1-has-mirror');
+        }else{
+          el.classList.remove('b1-has-mirror');
+          if(mirror)mirror.hidden=true;
+        }
+        return;
+      }
+      // Adjective / adverb inputs (verbs stay neutral dark text)
+      if(/^(?:comparative|superlative)/.test(k)){
+        el.classList.add('b1-tint-adj');
+      }
+    }
+    root.addEventListener('input',function(ev){applyLiveInputTint(ev.target);},true);
+  })();
+
+  save();
+  if(typeof pycmd==='function'){
+    try{pycmd('b1ai:pool:'+state.key);}catch(e){}
+  }
+})();
+
+</script>
+<script>
+(function(){
+  var root=document.getElementById('a2-shell'), state=window.__a2QuizState;
+  if(!root||!state||!/^(?:A2:|\d{13}:)/.test(state.key||'')||!root.querySelector('#mode-chip'))return;
+  var grammar={};
+  try{grammar=JSON.parse((root.querySelector('#grammar-quiz-data')||{}).value||'{}');}catch(e){return;}
+  var fields=grammar.fields||[], shown=(state.shownGrammarKeys||[]).slice();
+  // Keep DOM and keyboard order identical even after inserting optional fields.
+  var combined=Array.from(root.querySelectorAll('input[data-b1-has-plural-pills="1"],input[data-grammar-key="verb_infinitive"],input[data-grammar-key="word_form"],input[data-grammar-key^="usage_form_"]'));
+  combined.slice().reverse().forEach(function(input){
+    var item=input.closest('.grammar-fill-item');
+    if(item)item.parentElement.prepend(item);
+  });
+  var inputs=Array.from(root.querySelectorAll('[data-grammar-key]'));
+  var key='b1-compact-v1',compact=false;
+  try{compact=localStorage.getItem(key)==='1';}catch(e){}
+  var chip=root.querySelector('#mode-chip');
+  var switcher=document.createElement('button');
+  switcher.type='button';switcher.className='b1-compact-switch';
+  chip.insertAdjacentElement('afterend',switcher);
+  var hint=document.createElement('div');
+  hint.className='b1-compact-hint';
+  switcher.insertAdjacentElement('afterend',hint);
+  var isCloze=state.mode==='cloze',recognition=state.mode==='recognition';
+  var seed=Number(state.b1Turn)||0;
+  var available=fields.filter(function(f){return shown.includes(f.key);});
+  var chosen=new Set();
+  function pick(list){
+    list=list.filter(function(f){return !chosen.has(f.key);});
+    if(list.length)chosen.add(list[seed%list.length].key);
+  }
+  var actual=available.filter(function(f){return f.mode!=='audio';});
+  var meanings=available.filter(function(f){return f.mode==='audio';});
+  var lexical=actual.filter(function(f){return /^(?:singular|verb_infinitive|word_form|usage_form|pos_gender_|homograph)/.test(f.key);});
+  var prep=actual.filter(function(f){return /^fixed_pattern_\d+_preposition$/.test(f.key);});
+  var important=actual.filter(function(f){
+    return !/^(?:present_ich|present_du|present_er)$/.test(f.key);
+  });
+  var extras=actual.filter(function(f){return !lexical.includes(f);});
+  var recSenses=Array.from(root.querySelectorAll('#recognition-sense-grid .recognition-sense-item'));
+  // Match a cloze to its own sense when one is known, never an unrelated translation.
+  var senseIndex=(grammar.senses||[]).findIndex(function(s){return s.example&&s.example===state.clozeSourceSentence;});
+  if(isCloze){
+    if(meanings.length===1)pick(meanings);
+    else if(senseIndex>=0)pick(meanings.filter(function(f){return f.key==='sense_meaning_'+(senseIndex+1);}));
+    else meanings.forEach(function(f){chosen.add(f.key);});
+  }else{
+    meanings.forEach(function(f){chosen.add(f.key);});
+    pick(lexical);
+    if(prep.length>1){
+      var rotationKey='b1-prep-next:'+state.key;
+      var turn=0;
+      try{turn=Number(localStorage.getItem(rotationKey))||0;}catch(e){}
+      var selected=prep[turn%prep.length];
+      chosen.add(selected.key);
+      if(compact)try{localStorage.setItem(rotationKey,String((turn+1)%prep.length));}catch(e){}
+    }else if(prep.length)pick(prep);
+    else pick(actual.filter(function(f){return /^(?:plural|verb_case|verb_reflexive|construction_)/.test(f.key);}));
+    if(chosen.size-meanings.length<(recognition?1:2))pick(extras);
+    if(!chosen.size)pick(important.length?important:actual);
+  }
+  combined.forEach(function(input){chosen.add(input.dataset.grammarKey);});
+  available.filter(f=>f.b1Tense).forEach(f=>chosen.add(f.key));
+  if(isCloze&&prep.length)pick(prep);
+  // Compact practice still grades the full noun paradigm, including variants.
+  available.forEach(function(f){
+    if(/^(?:(?:singular|plural)(?:_\d+)?|(?:variant_\d+_)?(?:genitive|dative|accusative|declension_class)|declension_(?:def|indef|zero)_.+)$/.test(f.key))chosen.add(f.key);
+  });
+  var tagged=new Set();
+  (state.retryKeys||[state.retryKey]).forEach(function(k){
+    var input=inputs.find(el=>el.dataset.grammarKey===k);
+    if(!input)return;
+    chosen.add(k);
+    if(input.dataset.b1MergedPlural==='1'){
+      k=k.replace('plural','singular');
+      input=inputs.find(el=>el.dataset.grammarKey===k);
+      chosen.add(k);
+    }
+    var wrap=input&&input.closest('.grammar-fill-item');
+    if(!wrap||tagged.has(wrap))return;
+    tagged.add(wrap);
+    var tag=document.createElement('strong');
+    tag.textContent='错题回练';
+    tag.classList.add('b1-retry');
+    wrap.prepend(tag);
+  });
+  if(state.retrySentence||state.retryRecall){
+    var reminder=document.createElement('div');
+    reminder.textContent=[state.retrySentence?'上次造句或翻译有误，可展开下方练习再试一次。':'',state.retryRecall?'错题回练 · 先回忆这个词的意思':''].join(' ').trim();
+    reminder.classList.add('b1-retry');
+    hint.insertAdjacentElement('afterend',reminder);
+  }
+  var practice=root.querySelector('.b1-practice');
+  var prevOpen=practice&&practice.open;
+  var recGrid=root.querySelector('#recognition-example-grid');
+  function hide(el,yes){if(el)el.classList.toggle('b1-omit',!!yes);}
+  function apply(){
+    state.b1Compact=compact;
+    state.b1SenseIndices=[];
+    recSenses.forEach(function(el,i){
+      var keep=!compact||i===seed%recSenses.length||!!el.querySelector('input').value.trim();
+      hide(el,!keep);
+      if(keep)state.b1SenseIndices.push(i);
+    });
+    var active=[];
+    inputs.forEach(function(input){
+      var field=input.dataset.grammarKey;
+      var merged=input.dataset.b1MergedPlural==='1';
+      var sgCompanion=merged?(field==='plural'?'singular':field.replace('plural','singular')):'';
+      var keep=merged?(!compact||chosen.has(sgCompanion)||chosen.has(field)):(!compact||chosen.has(field)||!!input.value.trim());
+      if(!merged)hide(input.closest('.grammar-fill-item'),!keep);
+      if(keep)active.push(field);
+    });
+    state.shownGrammarKeys=compact?active:shown;
+    var recHeader=root.querySelector('#recognition-grammar-grid');
+    if(recHeader)hide(recHeader.previousElementSibling,compact&&!active.length);
+    if(recGrid){
+      var showTranslations=!compact||Object.values(state.exampleAnswers||{}).some(function(x){return String(x).trim();});
+      hide(recGrid,!showTranslations);hide(recGrid.previousElementSibling,!showTranslations);
+      recGrid.querySelectorAll('.recognition-example-item').forEach(function(row){hide(row,compact&&!row.querySelector('input').value.trim());});
+    }
+    if(practice){
+      var hasAnswer=Array.from(practice.querySelectorAll('input,textarea')).some(function(el){return el.value.trim();});
+      practice.open=hasAnswer||!!(state.b1Practice&&state.b1Practice.aiGenerated)||(!compact&&prevOpen);
+    }
+    root.classList.toggle('b1-compact',compact);
+    switcher.setAttribute('aria-pressed',String(compact));
+    switcher.textContent=compact?'切换到完整练习':'切换到精简练习';
+    hint.hidden=!compact;
+    hint.textContent=isCloze?'补出缺词，填写显示的词义和语法项。下方造句选做。':'只答本次显示的核心项（多用法各填一个准确中文意思即可），造句选做。';
+    if(compact&&/^(choice|judge)$/.test(state.mode))hint.textContent='选出答案即可。下方造句选做。';
+    try{sessionStorage.setItem('a2QuizState',JSON.stringify(state));}catch(e){}
+  }
+  switcher.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();compact=!compact;
+    try{localStorage.setItem(key,compact?'1':'0');}catch(ignored){}
+    apply();
+  });
+  apply();
+})();
+
+</script>
+<script>
+(function(){
+  var state=window.__a2QuizState;
+  var bar=document.querySelector('#native-headword-tts[data-b1-audio="2"]');
+  if(!bar||!state||!/^(?:A2:|\d{13}:)/.test(state.key||'')||typeof pycmd!=='function')return;
+  var root=bar.closest('main');
+  if(!root||bar.querySelector('.b1-voice-settings'))return;
+  const question=root.id==='a2-shell';
+  function control(name,cls,tip){
+    var b=document.createElement('button');
+    b.type='button'; b.tabIndex=-1; b.className=cls; b.textContent=name; b.title=tip;
+    return b;
+  }
+  var settings=control('声线与语速','b1-voice-settings','分别选择单词和整句的本机声线');
+  settings.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();pycmd('a2-tts-settings');
+  });
+  bar.appendChild(settings);
+  var keyHint=document.createElement('span');
+  keyHint.className='b1-audio-shortcut-hint';
+  keyHint.textContent='⌘1 单词 · ⌘2–9 整句1–8 · ⌘· 自然读 · ⌘K 译文 · ⌘↵ 翻面';
+  if(question&&root.querySelector('.desktop-system-play:disabled'))keyHint.textContent=keyHint.textContent.replace('⌘1 单词 · ','');
+  bar.appendChild(keyHint);
+  var status=root.querySelector('#audio-status');
+  var lastCloud=null;
+  function play(text,cloud){
+    if(status){
+      status.hidden=false;status.classList.remove('audio-error');
+      status.textContent=cloud?'正在准备 Gemini 朗读…':'正在播放…';
+    }
+    root.setAttribute('data-last-audio',text);
+    pycmd((cloud?'b1-speak-gemini:':'b1-speak-sentence:')+encodeURIComponent(text));
+  }
+  function addCloud(local){
+    if(local.closest('#source-bilingual,[hidden]')||local.disabled)return;
+    var text=local.getAttribute('data-speak')||'';
+    if(!text||text.length>500||/__|[\u3400-\u9fff]/.test(text)||local.dataset.sentenceAudio)return;
+    local.dataset.sentenceAudio='true';
+    var extra=control('Gemini 朗读','b1-natural-play','点击时将本句德语发送给 Gemini，使用免费额度。重复播放优先使用缓存。');
+    extra.addEventListener('click',function(event){
+      event.preventDefault();event.stopPropagation();
+      if(lastCloud===text&&status&&!status.hidden&&!status.classList.contains('audio-error'))return;
+      lastCloud=text;
+      play(text,true);
+    });
+    local.insertAdjacentElement('afterend',extra);
+  }
+  root.querySelectorAll('#front-examples .speak-btn,#cloze-sentence .speak-btn,.multiuse-example-row .speak-btn,.multiuse-example-de .speak-btn,#cloze-context-result .speak-btn,.ex-de .speak-btn,.b1-practice-results .speak-btn').forEach(addCloud);
+  function decoratePractice(){
+    root.querySelectorAll('.b1-exercise').forEach(function(row,i){
+      var el=row.querySelector('.b1-exercise-sentence');
+      if(!el)return;
+      if(el.querySelector('.speak-btn'))return;
+      var ex=state.b1Practice.exercises[i];
+      var spoken=question?el.textContent.trim():ex&&(ex.referenceSentence||ex.completeDE||ex.sentence);
+      if(!spoken||/__/.test(spoken))return;
+      var b=control('整句 🔊','speak-btn sentence-speak-btn','朗读当前句子');
+      b.setAttribute('data-speak',spoken);el.appendChild(b);addCloud(b);
+    });
+  }
+  var practice=root.querySelector('.b1-exercise-list');
+  if(practice){
+    decoratePractice();
+    new MutationObserver(decoratePractice).observe(practice,{childList:true});
+  }
+  root.addEventListener('click',function(event){
+    var target=event.target.closest('[data-speak],.b1-natural-play');
+    if(!target)return;
+    if(target.matches('.b1-natural-play')){
+      if(state.b1Telemetry)state.b1Telemetry.audioPlays++;
+      return;
+    }
+    lastCloud=null;
+    if(target.dataset.sentenceAudio){
+      event.preventDefault();event.stopImmediatePropagation();
+      play(target.getAttribute('data-speak'),false);
+    }
+  },true);
+
+  // Full-keyboard audio shortcuts (macOS Cmd+1..9 and Cmd+· — zero conflict with Option+S or Anki 1-4 ratings!)
+  //   Cmd+1       -> Word pronunciation
+  //   Cmd+2..9 -> Sentence 1..8 local neural TTS (Shift+Cmd+2..9 -> Sentence 1..8 Gemini natural TTS)
+  //   Cmd+·       -> Gemini natural TTS (active usage sentence, or cycles visible sentences)
+  var cloudCycle=0;
+  function visibleAudioBtns(selector){
+    return [].slice.call(root.querySelectorAll(selector)).filter(function(b){
+      if(b.closest('#source-bilingual'))return false;
+      for(let p=b;p&&p!==root;p=p.parentElement)if(p.style.display==='none')return false;
+      if(b.disabled||b.hidden||b.style.display==='none'||b.closest('[hidden]')||b.closest('.b1-omit'))return false;
+      var det=b.closest('details');
+      if(det&&!det.open)return false;
+      return true;
+    });
+  }
+  // Show subtle ⌘2..⌘9 badges inside visible sentence buttons for instant visual lookup
+  (function labelSentenceShortcuts(){
+    var sBtns=visibleAudioBtns('[data-sentence-audio="true"],.sentence-speak-btn');
+    sBtns.slice(0,8).forEach(function(b,i){
+      var tag='⌘'+(2+i);
+      if(!b.textContent.includes(tag)){
+        b.textContent=b.textContent.trim()+' '+tag;
+      }
+      b.title=(b.title?b.title+' · ':'')+'快捷键 '+tag+'（加 Shift 用 Gemini 自然读）';
+    });
+  })();
+  function triggerAudioShortcut(ev){
+    if(!root.isConnected)return;
+    // Bigger smooth scroll step on Up/Down arrows (works on both front & back; leaves multiline textarea cursor untouched)
+    if((ev.key==='ArrowDown'||ev.key==='ArrowUp')&&!ev.altKey&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){
+      var ae=document.activeElement;
+      if(!ae||ae.tagName.toUpperCase()!=='TEXTAREA'){
+        ev.preventDefault();
+        var step=Math.max(260,Math.round((window.innerHeight||800)*0.42));
+        window.scrollBy({top:ev.key==='ArrowDown'?step:-step,behavior:'smooth'});
+        return;
+      }
+    }
+    if(!(ev.metaKey||ev.ctrlKey)||ev.altKey)return;
+    var code=ev.code||'';
+    var key=ev.key||'';
+    if(code==='Digit1'||key==='1'){
+      var wordBtn=root.querySelector('.desktop-system-play')||root.querySelector('.speak-headword');
+      if(wordBtn){ev.preventDefault();ev.stopPropagation();wordBtn.click();}
+      return;
+    }
+    var digitIdx=/^Digit[2-9]$/.test(code)?Number(code.slice(5))-2:undefined;
+    if(digitIdx===undefined&&/^[2-9]$/.test(key))digitIdx=Number(key)-2;
+    if(digitIdx!==undefined){
+      var sel=ev.shiftKey?'.b1-natural-play':'[data-sentence-audio="true"],.sentence-speak-btn';
+      var list=visibleAudioBtns(sel);
+      var btn=list[digitIdx];
+      if(btn){ev.preventDefault();ev.stopPropagation();btn.click();}
+      return;
+    }
+    if(code==='Backquote'||key==='·'||key==='`'){
+      var active=document.activeElement;
+      var localScope=active&&active.closest&&active.closest('.multiuse-example-row,.grammar-sense-prompt,.b1-exercise,li');
+      var targetBtn=localScope?localScope.querySelector('.b1-natural-play'):null;
+      if(!targetBtn){
+        var cList=visibleAudioBtns('.b1-natural-play');
+        if(cList.length){
+          targetBtn=cList[cloudCycle%cList.length];
+          cloudCycle++;
+        }
+      }
+      if(targetBtn){ev.preventDefault();ev.stopPropagation();targetBtn.click();}
+    }
+  }
+  if(window._b1AudioKeyHandler){document.removeEventListener('keydown',window._b1AudioKeyHandler,true);}
+  window._b1AudioKeyHandler=triggerAudioShortcut;
+  document.addEventListener('keydown',triggerAudioShortcut,true);
+})();
+
+</script>
+<script>(function(){
+  var root=document.getElementById('a2-shell'), state=window.__a2QuizState;
+  if(!root||!state||!/^(?:A2:|\d{13}:)/.test(state.key))return;
+  var slots={},groups={},recall=!!root.querySelector('[data-grammar-key^="sense_meaning_"]');
+  var multi=root.querySelector('[data-grammar-key*="_use_"],[data-grammar-key="sense_meaning_2"],[data-grammar-key="singular_2"],[data-grammar-key="usage_form_2"]');
+  var fields=JSON.parse(document.getElementById('grammar-quiz-data').value).fields||[];
+  var preps=fields.filter(function(f){return /^fixed_pattern_\d+_preposition$/.test(f.key);});
+  function panel(host,slot,n){
+    host.classList.add('b1-usage-panel');
+    host.dataset.usage=n;
+    slot.classList.add('b1-usage-fields');
+    slots[n]=slot;
+  }
+  root.querySelectorAll('.b1-inline-use-inputs').forEach(function(slot){
+    var el=slot.querySelector('[data-grammar-key]');
+    var m=el&&/(?:_use_|sense_meaning_)(\d+)$/.exec(el.dataset.grammarKey);
+    if(m&&multi)panel(slot.parentElement,slot,m[1]);
+  });
+  root.querySelectorAll('.grammar-fill-item').forEach(function(w){
+    var input=w.querySelector('[data-grammar-key]');
+    if(!input)return;
+    var k=input.dataset.grammarKey, cap=w.querySelector('span');
+    if(!cap)return;
+    cap.classList.add('b1-field-title');
+    var m=/(?:_use_|sense_meaning_|^singular_|^plural_|^usage_form_)(\d+)$/.exec(k)||/^variant_(\d+)_/.exec(k);
+    var p=/^fixed_pattern_(\d+)_preposition$/.exec(k);
+    var id=multi&&m&&m[1];
+    var explicitUse=p&&/用法\s*(\d+)(?=[，,）)\s]|$)/.exec((cap||{}).textContent||'');
+    if(explicitUse)id=explicitUse[1];
+    else if(p&&['B1:abhängen','B1:umziehen'].includes(state.key))id='1';
+    else if(p&&state.key==='B1:wenden')id='2';
+    else if(p&&state.key==='B1:eintragen')id=p[1];
+    else if(p&&state.key==='B1:freuen')id='2';
+    else if(p&&preps.length>1)id='p'+p[1];
+    if(!id)return;
+    var label=cap.textContent.replace(/^(用法|搭配)\s*\d+\s*[·：:]?\s*/,'');
+    if(/^verb_case/.test(k)&&!label.includes('表语'))label='直接宾语的格（不含介词）';
+    if(/^verb_reflexive_case/.test(k))label='反身代词的格';
+    if(p)label='介词 + 格';
+    if(/^sense_meaning_/.test(k))label='填写这个用法的中文含义';
+    cap.textContent=label;
+    var pr=w.querySelector('.grammar-fill-prompt');
+    var field=fields.find(function(f){return f.key===k;})||{};
+    var context=String(field.frontPrompt||field.prompt||'').replace(/^(?:语境)?用法\s*\d+\s*[·：:]?\s*|^搭配含义：/,'');
+    if(!slots[id]){
+      var grid=w.closest('.grammar-fill-grid');
+      if(!grid)return;
+      var host=document.createElement('section'),title=document.createElement('div');
+      title.className='b1-usage-title';
+      title.textContent=id[0]==='p'?'搭配 '+id.slice(1):'用法 '+id;
+      host.appendChild(title);
+      var slot=document.createElement('div');
+      host.appendChild(slot);grid.appendChild(host);
+      groups[id]=title;
+      panel(host,slot,id);
+    }
+    if(groups[id]&&context&&!recall&&!groups[id].dataset.context&&!p&&pr&&pr.style.display!=='none'){
+      groups[id].appendChild(document.createTextNode('　'+pr.textContent.replace(/^用法\s*\d+\s*[·：:]?\s*/,'')));
+      groups[id].dataset.context='1';
+    }
+    if(pr&&!p&&!pr.classList.contains('grammar-fill-prompt-de'))pr.hidden=true;
+    if(p&&context&&(!recall||field.b1Pattern)){
+      if(!pr){pr=document.createElement('small');pr.className='grammar-fill-prompt';cap.after(pr);}
+      pr.textContent=context;pr.style.display='block';
+    }
+    if(field.b1SharedUses&&field.b1SharedUses.length>1&&!field.b1Tense&&!p&& !cap.textContent.includes('共用'))cap.textContent+='（用法 '+field.b1SharedUses.join('、')+' 共用）';
+    if(!slots[id].contains(w))slots[id].appendChild(w);
+  });
+  // Inline meaning cards can precede the entire grammar grid.
+  var firstUse=root.querySelector('.b1-usage-panel input[data-grammar-key]');
+  if(firstUse){
+    var anchor=firstUse.closest('#grammar-prompt-de,#front-examples,#multiuse-example-context');
+    var combined=Array.from(root.querySelectorAll('input[data-b1-has-plural-pills="1"],input[data-grammar-key="verb_infinitive"],input[data-grammar-key="word_form"],input[data-grammar-key^="usage_form_"]'));
+    if(anchor&&combined.length&&(anchor.compareDocumentPosition(combined[0])&4)){
+      var lead=document.createElement('div');
+      lead.className='grammar-fill-grid';
+      anchor.before(lead);
+      combined.forEach(function(el){if(!el.closest('.b1-usage-panel'))lead.appendChild(el.closest('.grammar-fill-item'));});
+    }
+  }
+  // Sort the actual nodes so Tab, Shift+Tab and Enter follow the layout.
+  if(root.querySelector('input[data-grammar-key^="past"],input[data-grammar-key^="participle_2_aux"]')){
+    var guide=document.createElement('div');
+    guide.className='b1-recall-guide';
+    guide.textContent='先回想再填写。规则变位可留空，填写后会核对。';
+    var first=root.querySelector('input[data-grammar-key]');
+    var host=first&&first.closest('.grammar-fill-grid,.b1-usage-panel');
+    if(host)host.before(guide);
+  }
+  function priority(item){
+    if(item.classList.contains('b1-usage-panel'))return 3;
+    var input=item.querySelector('[data-grammar-key]');
+    if(!input)return item.classList.contains('cloze-fill-item')?3.5:4;
+    var key=input.dataset.grammarKey;
+    if(/^(singular(?:_\d+)?|verb_infinitive|word_form|usage_form_\d+)$/.test(key))return 0;
+    // Keep the neutral preposition prompt in the same position whether or not
+    // a fixed preposition exists, so its position cannot give away the answer.
+    if(/^fixed_pattern_\d+_preposition$|^b1_optional_fixed_prep$/.test(key))return 5;
+    // Never let the correct answer alter placement or keyboard navigation.
+    if(state.mode==="recognition"&&/^sense_meaning_/.test(key))return 0.5;
+    if(/^past(?:_|$)/.test(key))return 4;
+    if(/^participle_2_aux/.test(key))return 4.5;
+    if(/^present_/.test(key))return 6;
+    if(/reflexive(?!_case)/.test(key))return 5;
+    if(input.dataset.b1Optional==='1')return 6;
+    if(/^(verb_case|preposition_case|verb_reflexive_case)(?:_use_\d+)?$/.test(key))return 1;
+    if(/^sense_meaning_/.test(key))return 2;
+    return 4;
+  }
+  root.querySelectorAll('.grammar-fill-grid,.b1-usage-fields').forEach(function(grid){
+    var items=Array.from(grid.children).filter(el=>el.matches('.grammar-fill-item,.b1-usage-panel,.b1-inline-meaning'));
+    items.sort((a,b)=>priority(a)-priority(b));
+    items.forEach(item=>grid.appendChild(item));
+  });
+})();
+</script>
+<script>(function(){
+  var node=document.getElementById('grammar-quiz-data');
+  if(!node)return;
+  var grammar=JSON.parse(node.value||'{}'),fields=grammar.fields||[];
+  var back=document.querySelector('#a2-answer-shell #grammar-result-grid');
+  // References are plain text: no extra input, score or Tab stop.
+  var shared=new Map();
+  fields.forEach(function(f){
+    if(f.key.startsWith("fixed_pattern_")||!f.b1SharedUses||f.b1SharedUses.length<2)return;
+    f.b1SharedUses.slice(1).forEach(function(id){
+      var owner=f.b1SharedUses[0],key=id+':'+owner;
+      if(!shared.has(key))shared.set(key,{id:id,owner:owner,key:f.key,names:[]});
+      var names={past:'过去式',participle_2_aux:'完成时',verb_case:'宾语格',verb_reflexive:'是否反身',verb_reflexive_case:'反身代词的格'};
+      shared.get(key).names.push(names[f.key.split('_use_')[0]]);
+    });
+  });
+  shared.forEach(function(ref){
+    var panel=document.querySelector('.b1-usage-panel[data-usage="'+ref.id+'"]');
+    var source=document.querySelector('[data-grammar-key="'+ref.key+'"]');
+    if(!source)return;
+    if(!panel){
+      var grid=back||source.closest('.grammar-fill-grid');
+      if(!grid)return;
+      panel=document.createElement('section');
+      panel.dataset.usage=ref.id;
+      panel.className='b1-usage-panel b1-shared-only'+(back?' b1-answer-group':'');
+      var title=document.createElement('div');
+      title.className='b1-usage-title';
+      var prompt=(grammar.sensePrompts||[])[Number(ref.id)-1]||{};
+      var showMeaning=back||!document.querySelector('input[data-grammar-key^="sense_meaning_"]');
+      title.textContent='用法 '+ref.id+(showMeaning&&prompt.cn?'　'+prompt.cn:'');
+      panel.appendChild(title);
+      var next=Array.from(grid.children).find(el=>el.dataset.usage&&Number(el.dataset.usage)>Number(ref.id));
+      grid.insertBefore(panel,next||null);
+    }
+    var hint=document.createElement('div');
+    hint.className='b1-tense-reference';
+    hint.style.cssText='grid-column:1/-1;font-size:15px;font-weight:650;margin:5px 0';
+    hint.textContent=ref.names.join('、')+'同用法 '+ref.owner+'，只需填写一次。';
+    panel.appendChild(hint);
+  });
+})();
+</script>
+<script>(function b1GroupUsages(){
+  var node=document.getElementById('grammar-quiz-data');
+  if(!node||!/^(?:A2:|\d{13}:)/.test((window.__a2QuizState||{}).key||''))return;
+  var data=JSON.parse(node.value||'{}'), signatures={}, groups=new Map(), order={};
+  // Use the existing shared question IDs, never the spelling of a correct answer.
+  (data.fields||[]).forEach(function(f){
+    var m=/^(past|participle_2_aux|verb_case|verb_reflexive|verb_reflexive_case)_use_(\d+)$/.exec(f.key);
+    if(!m)return;
+    (f.b1SharedUses||[m[2]]).forEach(function(id){
+      (signatures[id]||(signatures[id]={}))[m[1]]=m[2];
+    });
+  });
+  var panels=Array.from(document.querySelectorAll('.b1-usage-panel[data-usage]'));
+  var cells=Array.from(document.querySelectorAll('.b1-verb-summary-grid .b1-verb-cell')).filter(function(el){
+    var m=/^用法\s*(\d+)/.exec(el.textContent);
+    if(m)el.dataset.usage=m[1];
+    return !!m;
+  });
+  // Pair by label, since not every meaning necessarily has an example.
+  document.querySelectorAll('details.b1-use-ex-hint').forEach(function(list){
+    const meanings=Array.from(list.parentElement.querySelectorAll(':scope > .grammar-sense-prompt'));
+    const examples=Array.from(list.querySelectorAll('.b1-use-ex-row'));
+    const label=el=>el.querySelector('strong')?.textContent.replace(/\s/g,'');
+    if(!meanings.length||!examples.length||new Set(meanings.map(label)).size!==meanings.length||
+       examples.some(ex=>!label(ex)||!meanings.some(m=>label(m)===label(ex))))return;
+    meanings.forEach(function(m,i){
+      const matching=examples.filter(ex=>label(ex)===label(m));
+      const card=document.createElement(matching.length?'details':'div');
+      card.className='b1-sense-card';
+      card.dataset.usage=(/用法(\d+)/.exec(label(m))||[])[1]||String(i+1);
+      const title=document.createElement(matching.length?'summary':'div');
+      m.before(card);
+      title.append(...m.childNodes);
+      card.append(title);
+      m.remove();
+      if(matching.length)card.open=true;
+      matching.forEach(function(ex){
+        ex.querySelector('strong').remove();
+        card.append(ex);
+      });
+      panels.push(card);
+    });
+    list.remove();
+  });
+  var ids=new Set(panels.concat(cells).map(el=>el.dataset.usage));
+  Object.keys(signatures).forEach(id=>ids.add(id));
+  if(ids.size<2)return;
+  Array.from(ids).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).forEach(function(id){
+    var s=signatures[id],tag=(data.usageGroups||{})[id],key='id:'+id;
+    if(tag!=null)key='group:'+tag;
+    else if(s)key=s.past&&s.participle_2_aux?'t:'+s.past+':'+s.participle_2_aux:
+      JSON.stringify(Object.keys(s).sort().map(k=>[k,s[k]]));
+    if(!groups.has(key))groups.set(key,groups.size);
+    order[id]=groups.get(key);
+  });
+  var display={};
+  Object.keys(order).filter(id=>/^\d+$/.test(id)).sort((a,b)=>order[a]-order[b]||Number(a)-Number(b))
+    .forEach((id,i)=>display[id]=String(i+1));
+  // A subset of visible fields cannot define a new numbering scheme.
+  if(Object.keys(display).some((id,i)=>Number(id)!==i+1))display={};
+  node.dataset.displayUses=JSON.stringify(display);
+  var parents=new Map();
+  panels.concat(cells).forEach(function(el){
+    var index=order[el.dataset.usage],parent=el.parentNode;
+    if(el.classList.contains('b1-usage-panel')&&/^\d+$/.test(el.dataset.usage))index=Number(el.dataset.usage)-1;
+    var sig=signatures[el.dataset.usage];
+    if(sig&&sig.past&&sig.participle_2_aux)el.dataset.sharedFamily=sig.past+':'+sig.participle_2_aux;
+    el.dataset.b1Group=String(index+1);
+    el.style.setProperty('--usage-hue',String([208,169,10,32,335,85][index]??((index*137)%360)));
+    if(!parents.has(parent))parents.set(parent,[]);
+    parents.get(parent).push(el);
+  });
+  // Preserve non-usage slots, original numbering, listeners and input values.
+  parents.forEach(function(items){
+    var sorted=items.slice().sort((a,b)=>order[a.dataset.usage]-order[b.dataset.usage]||Number(a.dataset.usage)-Number(b.dataset.usage));
+    if(sorted.every((el,i)=>items[i]===el))return;
+    var slots=items.map(function(el){var mark=document.createComment('usage');el.before(mark);return mark;});
+    slots.forEach((mark,i)=>mark.replaceWith(sorted[i]));
+  });
+})();
+</script>
+<script>(function(){
+  var root=document.getElementById('a2-shell');
+  if(!root)return;
+  // Keep the original controls and their event handlers. Shared fields stay in the grid.
+  var prompt=root.querySelector(window.__a2QuizState?.mode==='typing'?'#mode-typing .prompt-cn':'#grammar-prompt-cn');
+  var cards=prompt&&prompt.style.display!=='none'?Array.from(prompt.querySelectorAll('.b1-sense-card[data-usage]')):[];
+  function hue(id){
+    var index=Number(id)-1;
+    return String([208,169,10,32,335,85][index]??((index*137)%360));
+  }
+  if(cards.length>=2)cards.forEach(function(card){
+    card.style.setProperty('--usage-hue',hue(card.dataset.usage));
+    var panel=root.querySelector('section.b1-usage-panel[data-usage="'+card.dataset.usage+'"]');
+    if(!panel)return;
+    card.classList.add('b1-usage-panel');
+    Array.from(panel.children).forEach(function(child){
+      if(!child.classList.contains('b1-usage-title'))card.appendChild(child);
+    });
+    panel.remove();
+  });
+  // A visible German headword has one shared grid, without a separate recall card.
+  var recall=root.querySelector('#recognition-input-panel');
+  if(recall&&window.__a2QuizState?.mode==='recognition'){
+    var examples=root.querySelector('#front-examples');
+    recall.classList.remove('recognition-input-panel');
+    recall.querySelector('h3').hidden=true;
+    if(examples.querySelector('.b1-usage-panel'))examples.before(recall);
+  }
+  // Move controls after all usage panels have been built, keeping their handlers.
+  var items=Array.from(root.querySelectorAll('.grammar-fill-item')).filter(function(item){
+    return item.querySelector('input[data-grammar-key],#typeans')&&!item.closest('[hidden],.b1-omit,[style*="display: none"]');
+  });
+  function rank(item){
+    if(item.classList.contains('cloze-fill-item'))return 0;
+    var key=item.querySelector('input[data-grammar-key]')?.dataset.grammarKey||'';
+    // Number forms belong to their sense, even without a Chinese prompt card.
+    if(/^(singular|plural|usage_form)(_|$)/.test(key)&&item.closest('.b1-usage-panel[data-usage]'))return 3;
+    if(/^(singular|plural|verb_infinitive|word_form|usage_form|pos_gender|homograph)(_|$)/.test(key))return 1;
+    if(/^(fixed_pattern_|construction_|b1_optional_fixed_prep$)/.test(key))return 2;
+    return 3;
+  }
+  var primary=items.filter(el=>rank(el)<3&&!el.closest('.b1-sense-card[data-usage]')).sort((a,b)=>rank(a)-rank(b));
+  if(!primary.length)return;
+  var first=items[0], anchor=first.closest('#front-examples,#multiuse-example-context,#mode-typing .prompt-cn,#grammar-prompt-cn,#grammar-prompt-de');
+  var grid=first.closest('.grammar-fill-grid');
+  if(anchor||!grid){
+    grid=document.createElement('div');
+    grid.className='grammar-fill-grid';
+    (anchor||first).before(grid);
+  }
+  primary.forEach(function(item){
+    var panel=item.closest('.b1-usage-panel');
+    var title=item.querySelector('.b1-field-title');
+    if(panel&&title){
+      var id=panel.dataset.usage;
+      var prefix=id.startsWith('p')?'搭配 '+id.slice(1):'用法 '+id;
+      var hint=panel.querySelector(':scope > summary,:scope > .b1-usage-title');
+      title.prepend((hint?.textContent.trim().replace(/[：:]$/,'')||prefix)+' · ');
+    }
+    item.style.removeProperty('order');
+  });
+  grid.prepend(...primary);
+  root.querySelectorAll('.grammar-fill-grid,.b1-usage-panel').forEach(function(el){
+    if(!el.children.length||el.matches('section.b1-usage-panel')&&!el.querySelector('input,.b1-tense-reference,.multiuse-example-de,.sense-example-de'))el.remove();
+  });
+})();
+</script>
+<script>(function(){
+  var root=document.getElementById('a2-answer-shell')||document.getElementById('a2-shell');
+  if(!root)return;
+  // Keep stable field IDs for grading. Number only the visible labels.
+  var display=JSON.parse(root.querySelector('#grammar-quiz-data').dataset.displayUses||'{}');
+  function shown(id){return display[id]||id;}
+  var reordered=Object.keys(display).some(id=>id!==shown(id));
+  var families=new Map();
+  root.querySelectorAll('.b1-usage-panel[data-usage],.b1-sense-card[data-usage],.b1-verb-cell[data-usage]').forEach(function(panel){
+    var id=panel.dataset.usage;
+    if(!/^\d+$/.test(id))return;
+    panel.dataset.displayUsage=shown(id);
+    panel.style.setProperty('--usage-hue',hue(id));
+    if(!panel.dataset.sharedFamily||panel.classList.contains('b1-verb-cell'))return;
+    var parent=panel.parentElement;
+    if(!families.has(parent))families.set(parent,new Map());
+    var byGroup=families.get(parent),key=panel.dataset.sharedFamily;
+    if(!byGroup.has(key))byGroup.set(key,[]);
+    byGroup.get(key).push(panel);
+  });
+  if(reordered){
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    for(var text=walker.nextNode();text;text=walker.nextNode()){
+      if(!text.data.includes('用法')||text.parentElement.closest('script,textarea,style,.b1-issue-usage,.grammar-result-given,.b1-practice,.b1-practice-results'))continue;
+      text.data=text.data.replace(/用法\s*\d+(?:、\s*\d+)*/g,s=>s.replace(/\d+/g,shown));
+    }
+  }
+  families.forEach(byGroup=>byGroup.forEach(function(members){
+    if(members.length<2)return;
+    var box=document.createElement('section'),caption=document.createElement('div');
+    box.className='b1-shared-family';
+    caption.className='b1-family-caption';
+    caption.textContent='用法 '+members.map(m=>m.dataset.displayUsage).join('、')+' 共用变位';
+    members[0].before(box);
+    box.append(caption,...members);
+  }));
+  var cards=root.querySelectorAll('.b1-sense-card[data-usage]');
+  function hue(id){
+    var index=Number(shown(id))-1;
+    return String([208,169,10,32,335,85][index]??((index*137)%360));
+  }
+  // Generated exercises can arrive later, reordered or with a shortened gloss.
+  var list=root.querySelector('.b1-exercise-list,.b1-practice-results')||root;
+
+  function normalize(s){return s.replace(/^用法\s*\d+\s*[:：]?/,'').replace(/[\s、，,；;（）()／/]/g,'');}
+  // Listening and recall modes can omit the visible usage cards entirely.
+  var grammar=JSON.parse(document.getElementById('grammar-quiz-data')?.value||'{}');
+  var uses=[grammar.sensePrompts,grammar.homographPrompts,grammar.usagePrompts,grammar.senses]
+    .find(a=>Array.isArray(a)&&a.length>1)||[];
+  var titles=new Map(),aliases=new Map();
+  function register(id,raw){
+    if(!raw)return;
+    if(!titles.get(id))titles.set(id,normalize(raw));
+    if(!aliases.has(id))aliases.set(id,new Set());
+    var variants=aliases.get(id);
+    variants.add(normalize(raw));
+    var simple=raw.replace(/[（(][^）)]*[）)]/g,'');
+    [simple,...simple.split(/[、，,；;]/)].forEach(function(part){
+      var value=normalize(part);
+      if(value)variants.add(value);
+    });
+  }
+  uses.forEach(function(u,i){
+    var id=(/用法\s*(\d+)/.exec(u.label)||[])[1]||String(i+1);
+    register(id,u.cn||u.canonicalAnswer||'');
+  });
+  cards.forEach(card=>register(card.dataset.usage,card.firstElementChild.textContent));
+  // Use the richer original gloss only if it belongs to this sense.
+  // Never reveal the answer to a meaning or preposition question.
+  if(root.id==='a2-shell'&&root.dataset.wordType==='动词'&&titles.size>1&&
+      !root.querySelector('input[data-grammar-key^="sense_meaning_"]')){
+    var source=JSON.parse(root.querySelector('#grammar-quiz-data').defaultValue||'{}');
+    var old=source.sensePrompts||[],printed=new Set();
+    root.querySelectorAll('.b1-sense-card,.b1-usage-panel:not(.b1-sense-card)').forEach(function(panel){
+      var id=panel.dataset.usage;
+      var title=panel.querySelector(':scope > summary,:scope > .b1-usage-title,:scope > strong');
+      var brief=uses[Number(id)-1]?.cn;
+      if(!brief||!title||printed.has(id)||panel.closest('[hidden],[style*="display: none"]')||
+          !normalize(title.textContent).includes(normalize(brief)))return;
+      printed.add(id);
+      var full=(old[Number(id)-1]?.cn||'').split('；')[0];
+      if(!full.startsWith(brief))full=brief;
+      var line=document.createElement('div');
+      line.className='sense-cn sense-pos-verb b1-front-gloss';
+      line.textContent=full.replace(/[（(][^（）()]*\+\s*[ADGN][）)]/gi,'')||brief;
+      const meaning=title.querySelector('span');
+      if(meaning){
+        // Keep the heading and its meaning on one line, including any extra usage note.
+        if(normalize(line.textContent).startsWith(normalize(meaning.textContent)))meaning.textContent=line.textContent;
+        meaning.classList.add('b1-front-gloss');
+      }else if(!normalize(title.textContent).includes(normalize(line.textContent)))title.after(line);
+    });
+  }
+  // Repeat only the visible prompt, never a hidden answer or a noun's gender.
+  if(root.id==='a2-shell'&&root.matches('.verb-card,.adjective-card')){
+    cards.forEach(function(card){
+      const header=card.firstElementChild;
+      const gloss=header?.querySelector(':scope > strong + span');
+      if(!gloss||gloss.hidden||header.querySelector('.b1-pos-copy')||!gloss.textContent.trim())return;
+      const copy=document.createElement('span');
+      copy.className='b1-pos-copy';
+      copy.setAttribute('aria-hidden','true');
+      copy.textContent=gloss.textContent;
+      gloss.after(copy);
+    });
+  }
+  var dictionary=root.querySelector('.sense-section');
+  if(dictionary){
+    var rows=Array.from(dictionary.querySelectorAll('.learner-sense'));
+    rows.forEach(function(row){
+      var title=row.querySelector('h4');
+      var id=/^用法\s*(\d+)/.exec(title?.textContent||'')?.[1];
+      if(!id)return;
+      var gloss=row.querySelector('.sense-cn');
+      var label=gloss?.textContent.trim()||'';
+      if(!titles.get(id)&&label)titles.set(id,normalize(label));
+      var group=root.querySelector('#grammar-result-grid .b1-answer-group[data-usage="'+id+'"]');
+      var heading=group?.querySelector('.b1-usage-title');
+      if(!heading){
+        row.dataset.usage=id;
+        row.style.setProperty('--usage-hue',hue(id));
+        return;
+      }
+      heading.textContent=heading.textContent.replace(/^(用法\s*\d+)\s+语境用法\s*\d+\s*·\s*/,'$1　');
+      if(reordered&&gloss&&label.includes('；')&&uses[Number(id)-1]?.cn&&label.startsWith(uses[Number(id)-1].cn+'；')
+          &&root.querySelector('.meaning-main')?.textContent.includes(label))gloss.remove();
+      if(label&&heading.textContent.trim()===title.textContent.trim())heading.append('　'+label);
+      if(label&&heading.textContent.includes(label))gloss.remove();
+      title.remove();
+      row.classList.add('b1-merged-example');
+      heading.after(row);
+      if(!row.textContent.trim())row.remove();
+    });
+    var listBox=dictionary.querySelector('.learner-senses');
+    if(listBox&&!listBox.textContent.trim())listBox.remove();
+    if(rows.length&&!Array.from(dictionary.children).some(el=>el.tagName!=='H3'&&el.textContent.trim()))dictionary.remove();
+  }
+  if(titles.size<2){
+    // Plain glosses and generic scene labels share the same prompt ink.
+    if(root.id==='a2-shell'){
+      var matchHeading=function(){
+        var state=window.__a2QuizState||{};
+        var prompt=root.querySelector(state.mode==='grammar'&&state.grammarPromptMode==='cn'
+          ?'#grammar-prompt-cn':'#mode-typing .prompt-cn');
+        if(!prompt)return;
+        var ink=getComputedStyle(prompt).color;
+        list.querySelectorAll('.b1-prompt-sense').forEach(function(el){el.style.color=ink;});
+      };
+      matchHeading();
+      list.addEventListener('b1-practice-rendered',matchHeading);
+    }
+    return;
+  }
+  // A task number is not a usage ID. Prefer the original label, then a
+  // unique synonym or expanded gloss. Do not guess between tied meanings.
+  function resolve(raw){
+    var explicit=/^(?:场景|用法)\s*(\d+)$/.exec(raw.trim());
+    if(explicit)return explicit[1];
+    var gloss=normalize(raw),simple=normalize(raw.replace(/[（(][^）)]*[）)]/g,''));
+    var best=0,ids=[];
+    titles.forEach(function(title,id){
+      var score=title===gloss?10000:0;
+      (aliases.get(id)||[title]).forEach(function(term){
+        if(!term||!gloss)return;
+        if(term===gloss)score=Math.max(score,9000);
+        else if(term===simple)score=Math.max(score,8000);
+        else if(term.includes(gloss))score=Math.max(score,6000);
+        else if(term.length>=2&&gloss.startsWith(term))score=Math.max(score,4000+term.length);
+      });
+      if(score>best){best=score;ids=[id];}
+      else if(score===best)ids.push(id);
+    });
+    return best&&ids.length===1?ids[0]:null;
+  }
+  function matchColors(){
+    list.querySelectorAll('.b1-prompt-sense').forEach(function(el){
+      var local=/用法\s*(\d+)\s*（$/.exec(el.previousSibling?.textContent||'');
+      var id=local?local[1]:resolve(el.textContent);
+      if(!titles.has(id)){
+        el.classList.add('b1-unmatched-sense');
+        return;
+      }
+      if(local&&reordered)el.previousSibling.textContent=el.previousSibling.textContent.replace(/用法\s*\d+\s*（$/,'用法 '+shown(id)+'（');
+      el.dataset.usage=id;
+      el.style.setProperty('--usage-hue',hue(id));
+    });
+  }
+  // Preserve the original glosses, including synonyms within one usage.
+  var heading=root.querySelector('.meaning-main');
+  if(heading){
+    // Some older dictionary entries combine senses split by the tense exercise.
+    if(reordered&&!heading.children.length){
+      var parts=heading.textContent.split(/[；;]/).map(s=>s.replace(/^\s*[①-⑳]\s*/,'').trim());
+      if(parts.length===titles.size&&parts.every(Boolean)){
+        heading.textContent=parts.map((part,i)=>({part,id:i+1,n:Number(shown(String(i+1)))}))
+          .sort((a,b)=>a.n-b.n).map(x=>String.fromCharCode(9311+x.id)+' '+x.part).join('；');
+      }
+    }
+    var walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+    var entries=[],node;
+    while((node=walker.nextNode())){
+      var re=/(?:^|[；;])\s*([①-⑳]?)\s*/g;
+      var matches=Array.from(node.data.matchAll(re));
+      matches.forEach(function(m,i){
+        var start=m.index+m[0].length;
+        var part=node.data.slice(start,matches[i+1]?.index).trim();
+        if(!part||/^(der|die|das|\/)$/.test(part))return;
+        var marker=m[1];
+        var key=normalize(part);
+        var ids=Array.from(titles.keys()).filter(id=>key&&titles.get(id)&&(titles.get(id).startsWith(key)||key.startsWith(titles.get(id))));
+
+        if(!ids.length&&key)ids=uses.flatMap(function(u,i){
+          var plain=normalize((u.cn||'').replace(/[（(][^）)]*[）)]/g,''));
+          return plain&&plain===normalize(part.replace(/[（(][^）)]*[）)]/g,''))?[String(i+1)]:[];
+        });
+        var id=marker?String(marker.charCodeAt(0)-9311):ids.length===1?ids[0]:null;
+
+        entries.push({node,start,id,marker,offset:marker?m.index+m[0].indexOf(marker):start});
+      });
+    }
+    var used=new Set();
+    entries.forEach(function(e){
+      if(!titles.has(e.id)||used.has(e.id))return;
+      used.add(e.id);
+      e.show=true;
+    });
+    // When the stored short definition is broader than the exercises,
+    // retain it intact and add a complete key from the individual prompts.
+    if(used.size<titles.size&&uses.length===titles.size){
+      var keyLine=document.createElement('div');
+      keyLine.className='b1-usage-key';
+      entries=[];
+      Array.from(titles.keys()).sort((a,b)=>Number(shown(a))-Number(shown(b))).forEach(function(id,i){
+        var span=document.createElement('span');
+        span.textContent=uses[Number(id)-1]?.cn||uses[Number(id)-1]?.canonicalAnswer||titles.get(id);
+        entries.push({node:span.firstChild,start:0,id,show:true});
+        keyLine.append(span);
+      });
+      heading.after(keyLine);
+    }
+    entries.reverse().forEach(function(e){
+      if(!e.show)return;
+      var number=document.createElement('span');
+      number.className='b1-usage-number';
+      number.dataset.usage=shown(e.id);
+      var target=root.querySelector('.b1-answer-group[data-usage="'+e.id+'"]');
+      if(target?.dataset.article)number.dataset.article=target.dataset.article;
+      number.setAttribute('aria-label','用法 '+shown(e.id));
+      number.style.setProperty('--usage-hue',hue(e.id));
+      var after=e.node.splitText(e.start);
+      if(e.marker)e.node.deleteData(e.offset,e.start-e.offset);
+      after.before(number);
+    });
+  }
+  matchColors();
+  list.addEventListener('b1-practice-rendered',matchColors);
+})();
+</script>

@@ -1,0 +1,16 @@
+.local/
+user_files/
+__pycache__/
+*.pyc
+.venv/
+.env*
+.DS_Store
+/dist/
+/release/
+*.anki2*
+*.anki21*
+*.apkg
+*.colpkg
+*.sqlite*
+*.log
+*.tgz.enc
