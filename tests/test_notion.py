@@ -437,5 +437,5 @@ class NotionTests(TestCase):
         for i,kind,label in [(700,"child_page","B1 语法练习"),(701,"child_page","德语学习维护指令"),
                              (702,"child_page","历史备份"),(703,"link_to_page","B1 口语练习"),(704,"child_page","无关私人资料")]:
             children.append(dict(type=kind,id=UUID(int=i).hex,**{kind:{"title":label}}))
-        self.api.append(GERMAN_BACKEND,children)
+        self.api.append(UUID(GERMAN_BACKEND).hex,children)
         self.assertEqual(self.notion.german_children(),[UUID(int=700).hex])
