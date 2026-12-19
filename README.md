@@ -4,7 +4,11 @@
 
 ## 下载和开发
 
-从 [Releases](https://github.com/Super-Zane/Anki-Deutsch/releases) 下载 `.ankiaddon`。在 Anki 桌面版选择 **工具 → 插件 → 从文件安装**，安装后重启。A2/B1 完整回忆依赖对应笔记类型的字段，可参考 [字段对照](docs/FIELDS.md) 和 [模板](templates)。
+[下载最新正式版插件](https://github.com/Super-Zane/Anki-Deutsch/releases/latest/download/Deutsch-Studio.ankiaddon) · [版本说明](https://github.com/Super-Zane/Anki-Deutsch/releases/latest) · [历史版本](https://github.com/Super-Zane/Anki-Deutsch/releases)
+
+在 Anki 桌面版选择 **工具 → 插件 → 从文件安装**，选中下载的 `.ankiaddon`，安装后重启。A2/B1 完整回忆依赖对应笔记类型的字段，可参考 [字段对照](docs/FIELDS.md) 和 [模板](templates)。
+
+源码以 `main` 分支为准。GitHub Actions 在推送到 `main` 或提交拉取请求时运行测试并构建插件。发布时，从对应提交的成功构建中下载并解压 `deutsch-studio-ankiaddon`，核对插件版本与标签一致，再将 `Deutsch-Studio.ankiaddon` 原名附到 GitHub Release。保留这个文件名，页首的下载链接就会指向最新正式版。
 
 使用 Python 3.13 构建本地安装包。
 
@@ -14,7 +18,7 @@ python3 -m pip install 'PyQt6>=6.9,<7'
 QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests
 ```
 
-GitHub Actions 在推送和拉取请求时运行测试，并上传插件安装包。桌面实测使用 Anki Desktop 26.11，语音和凭据存储依赖 macOS。Windows 和 Linux 的完整桌面流程尚待验证。
+桌面实测使用 Anki Desktop 26.11，语音和凭据存储依赖 macOS。Windows 和 Linux 的完整桌面流程尚待验证。
 
 ## 模板和数据
 
